@@ -1,0 +1,109 @@
+﻿@using SistemaLicencias.SHARED.DTOs
+@{
+    var path = Context.Request.Path.Value ?? "";
+    string Act(string href) => path.Equals(href, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+    bool enPublicidad = path.StartsWith("/Publicidad", StringComparison.OrdinalIgnoreCase);
+}
+
+<div class="sidebar-menu">
+
+    <img src="/img/logoblanco.png" alt="Logo Municipalidad" />
+
+    <hr style="border-color: #ffffff55; margin: 10px 0 20px;" />
+
+    <!-- AMBULATORIO -->
+    <details class="menu-group" data-key="ambulatorio" @(!enPublicidad ? "open" : null)>
+        <summary class="menu-title">
+            <span class="material-icons">settings</span>
+            Ambulatorio
+            <span class="material-icons chev">expand_more</span>
+        </summary>
+
+        <details class="menu-group" data-key="mantenimientos" @(!enPublicidad ? "open" : null)>
+            <summary class="menu-subtitle">
+                <span class="material-icons">settings</span>
+                Mantenimientos
+                <span class="material-icons chev">expand_more</span>
+            </summary>
+
+            <a class="menu-link sub @Act("/mant-subzona")" href="/mant-subzona">
+                <span class="material-icons">add_location</span> Agregar SubZona
+            </a>
+            <a class="menu-link sub @Act("/mant-modificar")" href="/mant-modificar">
+                <span class="material-icons">edit_location</span> Agregar Espacios
+            </a>
+            <a class="menu-link sub @Act("/mant-giros2")" href="/mant-giros2">
+                <span class="material-icons">description</span> Modificar Giros
+            </a>
+        </details>
+
+        <a class="menu-link @Act("/form-solicitante")" href="/form-solicitante">
+            <span class="material-icons">person</span> Personas
+        </a>
+        <a class="menu-link @Act("/form-solicitud")" href="/form-solicitud">
+            <span class="material-icons">description</span> Solicitud
+        </a>
+        <a class="menu-link @Act("/emitirres")" href="/emitirres">
+            <span class="material-icons">description</span> Emitir Resolución
+        </a>
+        <a class="menu-link @Act("/emitircert")" href="/emitircert">
+            <span class="material-icons">description</span> Emitir Certificados
+        </a>
+        <a class="menu-link @Act("/ConsultaSolicitud")" href="/ConsultaSolicitud">
+            <span class="material-icons">search</span> Consultas
+        </a>
+        <a class="menu-link @Act("/conMaps")" href="/conMaps">
+            <span class="material-icons">map</span> Mapa Consultas
+        </a>
+    </details>
+
+    <hr style="border-color: #ffffff55; margin: 15px 0;" />
+
+    <!-- PUBLICIDAD -->
+    <details class="menu-group" data-key="publicidad" @(enPublicidad ? "open" : null)>
+        <summary class="menu-title">
+            <span class="material-icons">campaign</span>
+            Publicidad
+            <span class="material-icons chev">expand_more</span>
+        </summary>
+
+        <a class="menu-link @Act("/Publicidad/Administrados")" href="/Publicidad/Administrados">
+            <span class="material-icons">groups</span> Administrados
+        </a>
+        <a class="menu-link @Act("/Publicidad/Solicitud")" href="/Publicidad/Solicitud">
+            <span class="material-icons">assignment</span> Solicitud
+        </a>
+        <a class="menu-link @Act("/Publicidad/VerSolicitud")" href="/Publicidad/VerSolicitud">
+            <span class="material-icons">folder_open</span> Ver solicitudes
+        </a>
+        <a class="menu-link @Act("/EmiteCertificado")" href="/Publicidad/EmiteCertificado">
+            <span class="material-icons">verified</span> Emitir certificado
+        </a>
+    </details>
+
+</div>
+
+<script>
+    (function () {
+        var KEY = 'menuEstado';
+        var saved = {};
+        try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { }
+
+        var grupos = document.querySelectorAll('.sidebar-menu details[data-key]');
+
+        // 1) restaurar lo que el usuario dejó abierto o cerrado
+        grupos.forEach(function (d) {
+            var k = d.getAttribute('data-key');
+            if (saved[k] !== undefined) d.open = saved[k];
+        });
+
+        // 2) guardar cada vez que el usuario abre o cierra un grupo
+        grupos.forEach(function (d) {
+            d.addEventListener('toggle', function () {
+                var estado = {};
+                grupos.forEach(function (g) { estado[g.getAttribute('data-key')] = g.open; });
+                try { localStorage.setItem(KEY, JSON.stringify(estado)); } catch (e) { }
+            });
+        });
+    })();
+</script>

@@ -4,6 +4,7 @@
     @using SISFRONT.Components.Utilities
     @using SistemaLicencias.SHARED.DTOs
     @inject SessionService services
+@inject IJSRuntime JS
 
     <MudThemeProvider />
     <MudPopoverProvider />
@@ -14,8 +15,25 @@
     <MudLayout>
         <MudAppBar Style="background-color: #043053; color: white;">
 
-            <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start" OnClick="DrawerToggle" />
-        Producción - User | @(string.IsNullOrEmpty(services.UsuarioActual.login) ? "USUARIO" : services.UsuarioActual.login.ToUpper())
+            <MudIconButton Icon="@Icons.Material.Filled.Menu"
+                           Color="Color.Inherit"
+                           Edge="Edge.Start"
+                           OnClick="DrawerToggle" />
+
+            Producción - User |
+            @(string.IsNullOrEmpty(services.UsuarioActual.login)
+                        ? "USUARIO"
+                        : services.UsuarioActual.login.ToUpper())
+
+            <MudSpacer />
+
+            <MudButton Color="Color.Inherit"
+                       Variant="Variant.Text"
+                       StartIcon="@Icons.Material.Filled.Logout"
+                       OnClick="CerrarSesion"
+                       Style="color: white;">
+                Cerrar sesión
+            </MudButton>
 
         </MudAppBar>
         <MudDrawer @bind-Open="_drawerOpen" Style="background-color: #043053; color: white;">
@@ -33,11 +51,15 @@
 
     void DrawerToggle() => _drawerOpen = !_drawerOpen;
 
-    protected override async Task OnInitializedAsync() {
+    async Task CerrarSesion()
+    {
+        await services.CerrarSesionAsync();
 
-        // Asegura que esté cargado desde SessionGuard
-        while(!services.SesionCargada) {
-            await Task.Delay(50); // espera pasiva, muy ligera
-        }
+        await JS.InvokeVoidAsync(
+            "localStorage.removeItem",
+            "loginNombre"
+        );
+
+        nav.NavigateTo("/", forceLoad: true);
     }
 }

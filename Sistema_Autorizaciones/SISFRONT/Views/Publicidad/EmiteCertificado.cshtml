@@ -1,0 +1,478 @@
+﻿@{
+    Layout = "~/Views/Shared/_PublicidadLayout.cshtml";
+}
+
+<link rel="stylesheet"
+      href="~/css/Publicidad/VerSolicitud.css"
+      asp-append-version="true" />
+
+<link rel="stylesheet"
+      href="~/css/Publicidad/EmitirCertificado.css"
+      asp-append-version="true" />
+
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+<!-- CONTENEDOR PRINCIPAL -->
+<div class="container-fluid py-4">
+
+    @Html.AntiForgeryToken()
+
+    <div class="panel-solicitudes">
+
+        <!-- CONTENEDOR DE LA TABLA -->
+        <div id="contenedorTablaSolicitudes" class="mt-4">
+
+            <!-- PANEL DE BÚSQUEDA -->
+            <div class="card shadow-sm border-0 mb-3">
+                <div class="card-body">
+
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-search me-2 text-primary"></i>
+                        <h6 class="fw-bold mb-0">Buscar solicitudes para emitir certificado</h6>
+                    </div>
+
+                    <div class="row g-3 align-items-end">
+
+                        <!-- NÚMERO DE SOLICITUD -->
+                        <div class="col-md-2">
+                            <label for="buscarNumeroSolicitud" class="form-label">
+                                N.º de solicitud
+                            </label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="buscarNumeroSolicitud"
+                                   placeholder="N.º de solicitud">
+                        </div>
+
+                        <!-- NÚMERO DE EXPEDIENTE -->
+                        <div class="col-md-2">
+                            <label for="buscarNumeroExpediente" class="form-label">
+                                N.º de expediente
+                            </label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="buscarNumeroExpediente"
+                                   placeholder="N.º de expediente">
+                        </div>
+
+                        <!-- DOCUMENTO -->
+                        <div class="col-md-2">
+                            <label for="buscarDocumentoSolicitante" class="form-label">
+                                DNI / RUC
+                            </label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="buscarDocumentoSolicitante"
+                                   placeholder="DNI o RUC">
+                        </div>
+
+                        <!-- SOLICITANTE -->
+                        <div class="col-md-4">
+                            <label for="buscarNombreSolicitante" class="form-label">
+                                Nombre / Razón social
+                            </label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="buscarNombreSolicitante"
+                                   placeholder="Nombre o razón social">
+                        </div>
+
+                        <!-- BOTONES -->
+                        <div class="col-md-2">
+                            <div class="d-flex gap-2 h-100">
+
+                                <button type="button"
+                                        class="btn btn-primary flex-grow-1"
+                                        id="btnBuscarSolicitudes"
+                                        style="height: 42px;">
+                                    <i class="bi bi-search me-1"></i>
+                                    Buscar
+                                </button>
+
+                                <button type="button"
+                                        class="btn btn-outline-secondary"
+                                        id="btnLimpiarBusquedaSolicitudes"
+                                        title="Limpiar búsqueda"
+                                        style="height: 42px; min-width: 42px;">
+                                    <i class="bi bi-eraser"></i>
+                                </button>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXPORTACIÓN Y FILTROS -->
+            <div class="d-flex justify-content-between align-items-end mb-3">
+
+                <!-- BOTONES DE EXPORTACIÓN -->
+                <div class="d-flex justify-content-start gap-2">
+
+                    <button type="button"
+                            class="btn btn-exportar-icono btn-exportar-excel"
+                            id="btnExportarExcelSolicitudes"
+                            title="Exportar a Excel"
+                            aria-label="Exportar a Excel">
+                        <i class="bi bi-file-earmark-excel"></i>
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-exportar-icono btn-exportar-pdf"
+                            id="btnExportarPdfSolicitudes"
+                            title="Exportar a PDF"
+                            aria-label="Exportar a PDF">
+                        <i class="bi bi-file-earmark-pdf"></i>
+                    </button>
+
+                </div>
+
+                <!-- FILTROS -->
+                <div class="d-flex justify-content-end gap-3">
+
+                    <div style="width: 190px;">
+                        <label for="filtroAnioRegistro" class="form-label fw-semibold">
+                            Año de registro
+                        </label>
+                        <select id="filtroAnioRegistro" class="form-select">
+                            <option value="">Todos los años</option>
+                        </select>
+                    </div>
+
+                    <!-- FILTRO ESTADO DEL CERTIFICADO -->
+                    <div style="width: 190px;">
+                        <label for="filtroEstadoSolicitud" class="form-label fw-semibold">
+                            Estado del certificado
+                        </label>
+                        <select id="filtroEstadoSolicitud" class="form-select">
+                            <option value="">Todos</option>
+                            <option value="PENDIENTE">PENDIENTE</option>
+                            <option value="EMITIDO">EMITIDO</option>
+                            <option value="ANULADO">ANULADO</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- TABLA -->
+            <div class="tabla-administrados-wrapper">
+
+                <div class="contenedor-tabla-scroll-administrados">
+
+                    <table class="table table-bordered table-sm tabla-emitir-certificado"
+                           id="tablaSolicitudes">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <!-- IDENTIFICACIÓN -->
+                                <th>N.º</th>
+                                <th>Acciones</th>
+                                <th>N.º solicitud</th>
+                                <th>N.º Exp.</th>
+                                <th>Fech. Exp.</th>
+                                <th>Fecha de registro</th>
+
+                                <!-- DATOS DEL SOLICITANTE -->
+                                <th>Solicitante</th>
+                                <th>Tip. persona</th>
+                                <th>DNI</th>
+                                <th>RUC</th>
+
+                                <!-- DATOS DE LA AUTORIZACIÓN -->
+                                <th>Tipo</th>
+                                <th>Autorización</th>
+
+                                <!-- DATOS DEL CERTIFICADO Y RESOLUCIÓN -->
+                                <th>certificado</th>
+                                <th>N.º Resol.</th>
+                                <th>Fech. Resol.</th>
+                                <th>N.º Autorización</th>
+                                <th>Fech. Emisión</th>
+
+                                <!-- RESPONSABLE -->
+                                <th>OPERADOR</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tbodySolicitudes">
+                            <tr>
+                                <td colspan="18" class="text-center">
+                                    Cargando solicitudes...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+            </div>
+
+            <!-- CANTIDAD DE REGISTROS -->
+            <div class="cantidad-resultados-administrados">
+                <span id="totalSolicitudes" class="badge bg-secondary">
+                    Total solicitudes: 0
+                </span>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- =====================================================
+     MODAL: VISUALIZAR PLANTILLA DEL CERTIFICADO
+====================================================== -->
+<!-- =====================================================
+     MODAL: VISUALIZAR PLANTILLA DEL CERTIFICADO
+====================================================== -->
+
+<div class="modal fade"
+     id="modalPlantillaCertificado"
+     tabindex="-1"
+     aria-labelledby="tituloModalPlantillaCertificado"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-xl modal-dialog-centered"
+         style="max-width: 1100px;">
+
+        <div class="modal-content border-0 shadow-lg"
+             style="border-radius: 14px; overflow: hidden;">
+
+            <!-- ENCABEZADO -->
+            <div class="modal-header px-4 py-3 border-bottom-0"
+                 style="background: #243B53;">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <div class="d-flex align-items-center justify-content-center"
+                         style="width: 42px;
+                    height: 42px;
+                    background: #365675;
+                    color: #ffffff;
+                    border-radius: 10px;">
+
+                        <i class="bi bi-file-earmark-pdf fs-4"
+                           style="color: #dc3545;"></i>
+
+                    </div>
+
+                    <div>
+                        <h5 class="modal-title fw-bold text-white mb-0"
+                            id="tituloModalPlantillaCertificado">
+
+                            PLANTILLA DEL CERTIFICADO
+
+                        </h5>
+                    </div>
+
+                </div>
+
+                <!-- BOTONES A LA DERECHA -->
+                <div class="d-flex align-items-center gap-2 ms-auto">
+
+                    <button type="button"
+                            class="btn btn-sm fw-semibold px-3"
+                            id="btnDescargarPlantillaCertificado"
+                            disabled
+                            style="background: #e8f5ee;
+                       color: #198754;
+                       border: 1px solid #c5e5d2;
+                       border-radius: 8px;">
+
+                        <i class="bi bi-download me-1"></i>
+                        DESCARGAR
+
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-sm fw-semibold px-3"
+                            id="btnImprimirPlantillaCertificado"
+                            disabled
+                            style="background: #eaf2ff;
+                       color: #0d6efd;
+                       border: 1px solid #c9dcff;
+                       border-radius: 8px;">
+
+                        <i class="bi bi-printer me-1"></i>
+                        IMPRIMIR
+
+                    </button>
+
+                    <button type="button"
+                            class="btn-close btn-close-white ms-2"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar">
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- CUERPO -->
+            <div class="modal-body p-0"
+                 style="background: #e9edf3;">
+
+                <div id="cargandoPlantillaCertificado"
+                     class="text-center py-5">
+
+                    <div class="spinner-border text-primary mb-3"
+                         role="status">
+                    </div>
+
+                    <p class="text-secondary fw-semibold mb-0">
+                        Generando certificado, espere un momento...
+                    </p>
+
+                </div>
+
+                <iframe id="visorPlantillaCertificado"
+                        title="Vista previa del certificado"
+                        style="width: 100%;
+                               height: 72vh;
+                               border: none;
+                               display: none;
+                               background: white;">
+                </iframe>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     MODAL: VISUALIZAR CERTIFICADO FIRMADO Y RECIBO
+====================================================== -->
+
+<div class="modal fade"
+     id="modalDocumentoCertificado"
+     tabindex="-1"
+     aria-labelledby="tituloModalDocumentoCertificado"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-xl modal-dialog-centered"
+         style="max-width: 1100px;">
+
+        <div class="modal-content border-0 shadow-lg"
+             style="border-radius: 14px; overflow: hidden;">
+
+            <!-- ENCABEZADO -->
+            <div class="modal-header px-4 py-3 border-bottom-0"
+                 style="background: #243B53;">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <div class="d-flex align-items-center justify-content-center"
+                         style="width: 42px;
+                                height: 42px;
+                                background: #365675;
+                                color: #ffffff;
+                                border-radius: 10px;">
+
+                        <i class="bi bi-file-earmark-pdf fs-4"
+                           id="iconoModalDocumentoCertificado"
+                           style="color: #dc3545;"></i>
+
+                    </div>
+
+                    <h5 class="modal-title fw-bold text-white mb-0"
+                        id="tituloModalDocumentoCertificado">
+
+                        DOCUMENTO DEL CERTIFICADO
+
+                    </h5>
+
+                </div>
+
+                <!-- BOTONES -->
+                <div class="d-flex align-items-center gap-2 ms-auto">
+
+                    <button type="button"
+                            class="btn btn-sm fw-semibold px-3"
+                            id="btnDescargarDocumentoCertificado"
+                            disabled
+                            style="background: #e8f5ee;
+                                   color: #198754;
+                                   border: 1px solid #c5e5d2;
+                                   border-radius: 8px;">
+
+                        <i class="bi bi-download me-1"></i>
+                        DESCARGAR
+
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-sm fw-semibold px-3"
+                            id="btnImprimirDocumentoCertificado"
+                            disabled
+                            style="background: #eaf2ff;
+                                   color: #0d6efd;
+                                   border: 1px solid #c9dcff;
+                                   border-radius: 8px;">
+
+                        <i class="bi bi-printer me-1"></i>
+                        IMPRIMIR
+
+                    </button>
+
+                    <button type="button"
+                            class="btn-close btn-close-white ms-2"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar">
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- CUERPO -->
+            <div class="modal-body p-0"
+                 style="background: #e9edf3;">
+
+                <div id="cargandoDocumentoCertificado"
+                     class="text-center py-5">
+
+                    <div class="spinner-border text-primary mb-3"
+                         role="status">
+                    </div>
+
+                    <p class="text-secondary fw-semibold mb-0">
+                        Cargando documento, espere un momento...
+                    </p>
+
+                </div>
+
+                <iframe id="visorDocumentoCertificado"
+                        title="Vista previa del documento"
+                        style="width: 100%;
+               height: 72vh;
+               border: none;
+               display: none;
+               background: white;">
+                </iframe>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- LIBRERÍAS DE EXPORTACIÓN -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+@section Scripts {
+    <script src="~/js/Publicidad/EmitirCertificado.js" asp-append-version="true"></script>
+}

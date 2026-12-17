@@ -1,0 +1,784 @@
+﻿@{
+    Layout = "~/Views/Shared/_PublicidadLayout.cshtml";
+}
+
+@{
+    var usuarioImpresion = ViewBag.UsuarioImpresion as string ?? "Usuario no identificado";
+}
+
+<link rel="stylesheet"
+      href="~/css/Publicidad/VerSolicitud.css"
+      asp-append-version="true" />
+
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+<!-- CONTENEDOR PRINCIPAL DE SOLICITUDES -->
+
+<div class="container-fluid py-4">
+
+    @Html.AntiForgeryToken()
+
+    <div class="panel-solicitudes">
+
+        <!-- ENCABEZADO -->
+
+
+        <!-- CONTENEDOR DE LA TABLA -->
+
+        <div id="contenedorTablaSolicitudes" class="mt-4">
+
+            <!-- PANEL DE BÚSQUEDA -->
+
+            <div class="card shadow-sm border-0 mb-3">
+
+                <div class="card-body">
+
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-search me-2 text-primary"></i>
+                        <h6 class="fw-bold mb-0">Buscar solicitudes</h6>
+                    </div>
+
+
+                    <div class="row g-3 align-items-end">
+
+                        <!-- NÚMERO DE SOLICITUD -->
+                        <div class="col-md-2">
+                            <label for="buscarNumeroSolicitud" class="form-label">
+                                N.º de solicitud
+                            </label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="buscarNumeroSolicitud"
+                                   placeholder="N.º de solicitud">
+                        </div>
+
+                        <!-- NÚMERO DE EXPEDIENTE -->
+                        <div class="col-md-2">
+                            <label for="buscarNumeroExpediente" class="form-label">
+                                N.º de expediente
+                            </label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="buscarNumeroExpediente"
+                                   placeholder="N.º de expediente">
+                        </div>
+
+                        <!-- DOCUMENTO -->
+                        <div class="col-md-2">
+                            <label for="buscarDocumentoSolicitante" class="form-label">
+                                DNI / RUC
+                            </label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="buscarDocumentoSolicitante"
+                                   placeholder="DNI o RUC">
+                        </div>
+
+                        <!-- SOLICITANTE -->
+                        <div class="col-md-4">
+                            <label for="buscarNombreSolicitante" class="form-label">
+                                Nombre / Razón social
+                            </label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="buscarNombreSolicitante"
+                                   placeholder="Nombre o razón social">
+                        </div>
+
+                        <!-- BOTONES -->
+                        <div class="col-md-2">
+                            <div class="d-flex gap-2 h-100">
+
+                                <button type="button"
+                                        class="btn btn-primary flex-grow-1"
+                                        id="btnBuscarSolicitudes"
+                                        style="height: 42px;">
+                                    <i class="bi bi-search me-1"></i>
+                                    Buscar
+                                </button>
+
+                                <button type="button"
+                                        class="btn btn-outline-secondary"
+                                        id="btnLimpiarBusquedaSolicitudes"
+                                        title="Limpiar búsqueda"
+                                        style="height: 42px; min-width: 42px;">
+                                    <i class="bi bi-eraser"></i>
+                                </button>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+            <!-- FIN PANEL DE BÚSQUEDA -->
+            <!-- TABLA -->
+            <!-- BOTONES DE EXPORTACIÓN -->
+
+
+
+            <div class="d-flex justify-content-between align-items-end mb-3">
+
+                <!-- BOTONES DE EXPORTACIÓN -->
+                <div class="d-flex justify-content-start gap-2">
+
+                    <!-- EXPORTAR EXCEL -->
+                    <button type="button"
+                            class="btn btn-exportar-icono btn-exportar-excel"
+                            id="btnExportarExcelSolicitudes"
+                            title="Exportar a Excel"
+                            aria-label="Exportar a Excel">
+
+                        <i class="bi bi-file-earmark-excel"></i>
+
+                    </button>
+
+                    <!-- EXPORTAR PDF -->
+                    <button type="button"
+                            class="btn btn-exportar-icono btn-exportar-pdf"
+                            id="btnExportarPdfSolicitudes"
+                            title="Exportar a PDF"
+                            aria-label="Exportar a PDF">
+
+                        <i class="bi bi-file-earmark-pdf"></i>
+
+                    </button>
+
+                </div>
+
+                <!-- FILTROS -->
+                <div class="d-flex justify-content-end gap-3">
+
+                    <!-- FILTRO POR AÑO -->
+                    <div style="width: 190px;">
+
+                        <label for="filtroAnioRegistro"
+                               class="form-label fw-semibold">
+                            Año de registro
+                        </label>
+
+                        <select id="filtroAnioRegistro"
+                                class="form-select">
+                            <option value="">Todos los años</option>
+                        </select>
+
+                    </div>
+
+                    <!-- FILTRO POR ESTADO -->
+                    <div style="width: 190px;">
+
+                        <label for="filtroEstadoSolicitud"
+                               class="form-label fw-semibold">
+                            Estado
+                        </label>
+
+                        <select id="filtroEstadoSolicitud"
+                                class="form-select">
+
+                            <option value="">Todos</option>
+                            <option value="EN PROCESO">EN PROCESO</option>
+                            <option value="PENDIENTE">PENDIENTE</option>
+                            <option value="ATENDIDO">ATENDIDO</option>
+                            <option value="ANULADO">ANULADO</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="tabla-administrados-wrapper">
+
+                <div class="contenedor-tabla-scroll-administrados">
+
+                    <table class="table table-bordered table-sm"
+                           id="tablaSolicitudes">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>N.º</th>
+                                <th>Acciones</th>
+                                <th>N.º solicitud</th>
+                                <th>N.º Exp.</th>
+                                <th>Fech. Exp.</th>
+                                <th>Fecha de registro</th>
+                                <th>Estado</th>
+                                <th>Solicitante</th>
+                                <th>Tip. persona</th>
+                                <th>DNI</th>
+                                <th>RUC</th>
+                                <th>Teléfono</th>                               
+                                <th>N.º Informe</th>
+                                <th>Fech. Informe</th>
+                                <th>N.º Resol.</th>
+                                <th>Fech. Resol.</th>
+                                <th>Tipo Resol.</th>
+                                <th>N.º Autorización</th>                                
+                                <th>Fech. Autoriza.</th>
+                                <th>Operador</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tbodySolicitudes">
+
+                            <tr>
+                                <td colspan="18" class="text-center">
+                                    Cargando solicitudes...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- CANTIDAD DE REGISTROS -->
+
+            <div class="cantidad-resultados-administrados">
+
+                <span id="totalSolicitudes" class="badge bg-secondary">
+                    Total solicitudes: 0
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     DETALLE / CONSTANCIA DE SOLICITUD
+===================================================== -->
+
+
+
+
+
+<!-- MODAL: DETALLE / CONSTANCIA DE SOLICITUD -->
+<!-- MODAL: DETALLE / CONSTANCIA DE SOLICITUD -->
+<div class="modal fade"
+     id="modalDetalleSolicitud"
+     tabindex="-1"
+     aria-labelledby="tituloModalDetalleSolicitud"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-xl modal-dialog-centered"
+         style="max-width: 1100px;">
+
+        <div class="modal-content border-0 shadow-lg"
+             style="border-radius: 14px; overflow: hidden;">
+
+            <!-- ENCABEZADO -->
+            <!-- ENCABEZADO -->
+            <div class="modal-header px-4 py-3 border-bottom-0"
+                 style="background: #243B53;">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <div class="d-flex align-items-center justify-content-center"
+                         style="width: 42px;
+                    height: 42px;
+                    background: #365675;
+                    color: #ffffff;
+                    border-radius: 10px;">
+
+                        <i class="bi bi-file-earmark-pdf fs-4"
+                           style="color: #dc3545;"></i>
+
+                    </div>
+
+                    <h5 class="modal-title fw-bold text-white mb-0"
+                        id="tituloModalDetalleSolicitud">
+                        DETALLE DE LA SOLICITUD
+                    </h5>
+
+                </div>
+
+                <!-- BOTONES -->
+                <div class="d-flex align-items-center gap-2 ms-auto">
+
+                    <button type="button"
+                            class="btn btn-sm fw-semibold px-3"
+                            id="btnImprimirDetalle"
+                            style="background: #eaf2ff;
+                       color: #0d6efd;
+                       border: 1px solid #c9dcff;
+                       border-radius: 8px;">
+
+                        <i class="bi bi-box-arrow-up-right me-1"></i>
+                        EXPORTAR
+
+                    </button>
+
+                    <button type="button"
+                            class="btn-close btn-close-white ms-2"
+                            id="btnVolverListado"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar">
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CUERPO DEL MODAL -->
+            <div class="modal-body p-4"
+                 style="background: #e9edf3;">
+
+                <div id="contenedorDetalleSolicitud">
+
+                    <div id="constanciaDetalleSolicitud">
+
+                        <div class="constancia-documento constancia-formato-final">
+
+                            <!-- ENCABEZADO DE LA CONSTANCIA -->
+                            <div class="constancia-encabezado mb-4">
+
+                                <!-- DATOS DE IMPRESIÓN -->
+                                <div class="constancia-info-impresion">
+
+                                    <div>
+                                        Pág. <span id="detallePaginaActual">1</span>
+                                        de <span id="detalleTotalPaginas">1</span>
+                                    </div>
+
+                                    <div>
+                                        Fecha: <span id="detalleFechaImpresion">-</span>
+                                    </div>
+
+                                    <div>
+                                        Usuario: <span id="detalleUsuarioImpresion">-</span>
+                                    </div>
+
+                                </div>
+
+
+                                <!-- LOGO -->
+                                <img src="~/img/Solicitud/logo_ate.png"
+                                     asp-append-version="true"
+                                     alt="Logo Municipalidad de Ate"
+                                     class="constancia-logo">
+
+
+                                <!-- TÍTULO -->
+                                <div class="constancia-titulo">
+
+                                    <h5 class="fw-bold mb-1">
+                                        CONSTANCIA DE SOLICITUD DE PUBLICIDAD EXTERIOR
+                                    </h5>
+
+                                    <div class="constancia-subgerencia">
+                                        SUBGERENCIA DE COMERCIO Y LICENCIAS
+                                    </div>
+
+                                    <div class="numero-solicitud-encabezado">
+
+                                        <p class="mb-0">
+                                            NÚMERO DE SOLICITUD
+                                        </p>
+
+                                        <h3 class="fw-bold text-primary mb-0"
+                                            id="detalleNumeroSolicitud">
+                                        </h3>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- INTRODUCCIÓN -->
+                            <p class="mb-4">
+                                Se deja constancia de que se ha registrado satisfactoriamente
+                                la solicitud de publicidad exterior, cuyos datos se detallan
+                                a continuación:
+                            </p>
+
+
+                            <!-- DATOS DEL REGISTRO -->
+                            <h6 class="fw-bold border-bottom pb-2">
+                                DATOS DEL REGISTRO
+                            </h6>
+
+                            <div class="row mb-3">
+
+                                <div class="col-4 mb-2">
+                                    <strong>Fecha y hora de registro:</strong>
+                                    <div id="detalleFechaRegistro"></div>
+                                </div>
+
+                                <div class="col-4 mb-2">
+                                    <strong>Número de expediente SGD:</strong>
+                                    <div id="detalleNumeroExpediente"></div>
+                                </div>
+
+                                <div class="col-4 mb-2">
+                                    <strong>Fecha de expediente SGD:</strong>
+                                    <div id="detalleFechaExpediente"></div>
+                                </div>
+
+                            </div>
+
+
+                            <!-- DATOS DEL SOLICITANTE -->
+                            <h6 class="fw-bold border-bottom pb-2 mt-4">
+                                DATOS DEL SOLICITANTE
+                            </h6>
+
+                            <div class="row mb-3">
+
+                                <!-- FILA 1 -->
+                                <div class="col-4 mb-2">
+                                    <strong>Tipo de persona:</strong>
+                                    <div id="detalleTipoPersona"></div>
+                                </div>
+
+                                <div class="col-4 mb-2">
+                                    <strong>Solicitante / Representante:</strong>
+                                    <div id="detalleNombreSolicitante"></div>
+                                </div>
+
+                                <div class="col-4 mb-2">
+                                    <strong>DNI / CE:</strong>
+                                    <div id="detalleDni"></div>
+                                </div>
+
+
+                                <!-- FILA 2 -->
+                                <div class="col-4 mb-2">
+                                    <strong>Correo electrónico:</strong>
+                                    <div id="detalleCorreo"></div>
+                                </div>
+
+                                <div class="col-4 mb-2">
+                                    <strong>Teléfono:</strong>
+                                    <div id="detalleTelefono"></div>
+                                </div>
+
+                                <div class="col-4 mb-2">
+                                    <strong>Dirección:</strong>
+                                    <div id="detalleDireccion"></div>
+                                </div>
+
+
+                                <!-- FILA 3 -->
+                                <div class="col-4 mb-2">
+                                    <strong>RUC:</strong>
+                                    <div id="detalleRuc"></div>
+                                </div>
+
+                                <div class="col-4 mb-2">
+                                    <strong>Empresa:</strong>
+                                    <div id="detalleEmpresa"></div>
+                                </div>
+
+                            </div>
+
+
+                            <!-- DATOS DEL ELEMENTO PUBLICITARIO -->
+                            <h6 class="fw-bold border-bottom pb-2 mt-4">
+                                DATOS DEL ELEMENTO PUBLICITARIO
+                            </h6>
+
+                            <div class="row mb-3">
+
+                                <div class="col-6 mb-2">
+                                    <strong>Ubicación física:</strong>
+                                    <div id="detalleUbicacionFisica"></div>
+                                </div>
+
+                                <div class="col-6 mb-2">
+                                    <strong>Tipología:</strong>
+                                    <div id="detalleTipologia"></div>
+                                </div>
+
+                                <div class="col-6 mb-2">
+                                    <strong>Clasificación técnica:</strong>
+                                    <div id="detalleClasificacion"></div>
+                                </div>
+
+                                <div class="col-6 mb-2">
+                                    <strong>Estructura o marco:</strong>
+                                    <div id="detalleEstructura"></div>
+                                </div>
+
+                                <div class="col-6 mb-2">
+                                    <strong>Material predominante:</strong>
+                                    <div id="detalleMaterial"></div>
+                                </div>
+
+                                <div class="col-6 mb-2">
+                                    <strong>Dirección:</strong>
+                                    <div id="detalleDireccionGeografica"></div>
+                                </div>
+
+                                <div class="col-6 mb-2">
+                                    <strong>Zona urbana:</strong>
+                                    <div id="detalleZonaUrbana"></div>
+                                </div>
+
+                                <div class="col-6 mb-2">
+                                    <strong>Zonificación:</strong>
+                                    <div id="detalleZonificacion"></div>
+                                </div>
+
+                                <div class="col-6 mb-2">
+                                    <strong>Leyenda:</strong>
+                                    <div id="detalleLeyenda"></div>
+                                </div>
+
+                                <div class="col-6 mb-2">
+                                    <strong>Coordenadas:</strong>
+                                    <div id="detalleCoordenadas"></div>
+                                </div>
+
+
+                                <!-- MEDIDAS -->
+                                <div class="col-3 mb-2">
+                                    <strong>Base:</strong>
+                                    <div id="detalleMedidaBase"></div>
+                                </div>
+
+                                <div class="col-3 mb-2">
+                                    <strong>Altura:</strong>
+                                    <div id="detalleMedidaAltura"></div>
+                                </div>
+
+                                <div class="col-3 mb-2">
+                                    <strong>Área:</strong>
+                                    <div id="detalleMedidaArea"></div>
+                                </div>
+
+                                <div class="col-3 mb-2">
+                                    <strong>Caras:</strong>
+                                    <div id="detalleNumeroCaras"></div>
+                                </div>
+
+
+                                <!-- TEMPORALIDAD -->
+                                <div class="col-3 mb-2">
+                                    <strong>Temporalidad:</strong>
+                                    <div id="detalleTemporalidad"></div>
+                                </div>
+
+                                <div class="col-6 mb-2">
+                                    <strong>Fecha de inicio:</strong>
+                                    <div id="detalleFechaInicio"></div>
+                                </div>
+
+                                <div class="col-6 mb-2">
+                                    <strong>Fecha final:</strong>
+                                    <div id="detalleFechaFinal"></div>
+                                </div>
+
+                                <div class="col-12 mb-2">
+                                    <strong>Horario de funcionamiento:</strong>
+                                    <div id="detalleHorario"></div>
+                                </div>
+
+                            </div>
+
+
+                            <!-- IMPORTANTE -->
+                            <div class="alert alert-light border mt-4">
+
+                                <p class="fw-bold mb-1">
+                                    IMPORTANTE
+                                </p>
+
+                                <p class="mb-0">
+                                    La presente constancia acredita únicamente la recepción
+                                    y registro de la solicitud. No constituye autorización
+                                    para instalar ni operar el elemento publicitario.
+                                </p>
+
+                            </div>
+
+
+                            <!-- PIE DE CONSTANCIA -->
+                            <div class="text-center mt-5">
+
+                                <small class="text-muted">
+                                    Documento generado electrónicamente por el sistema
+                                    de registro de solicitudes de publicidad exterior.
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     MODAL: VISUALIZAR RESOLUCIÓN FIRMADA
+===================================================== -->
+
+<div class="modal fade"
+     id="modalPdfResolucion"
+     tabindex="-1"
+     aria-labelledby="tituloModalPdfResolucion"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-xl modal-dialog-centered"
+         style="max-width: 1100px;">
+
+        <div class="modal-content border-0 shadow-lg"
+             style="border-radius: 14px; overflow: hidden;">
+
+            <!-- ENCABEZADO -->
+            <!-- ENCABEZADO -->
+            <div class="modal-header px-4 py-3 border-bottom-0"
+                 style="background: #243B53;">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <div class="d-flex align-items-center justify-content-center"
+                         style="width: 42px;
+                    height: 42px;
+                    background: #365675;
+                    color: #ffffff;
+                    border-radius: 10px;">
+
+                        <i class="bi bi-file-earmark-pdf fs-4"
+                           style="color: #dc3545;"></i>
+
+                    </div>
+
+                    <h5 class="modal-title fw-bold text-white mb-0"
+                        id="tituloModalPdfResolucion">
+                        RESOLUCIÓN FIRMADA
+                    </h5>
+
+                </div>
+
+                <!-- BOTONES -->
+                <div class="d-flex align-items-center gap-2 ms-auto">
+
+                    <button type="button"
+                            class="btn btn-sm fw-semibold px-3"
+                            id="btnDescargarPdfResolucion"
+                            disabled
+                            style="background: #e8f5ee;
+                       color: #198754;
+                       border: 1px solid #c5e5d2;
+                       border-radius: 8px;">
+
+                        <i class="bi bi-download me-1"></i>
+                        DESCARGAR
+
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-sm fw-semibold px-3"
+                            id="btnImprimirPdfResolucion"
+                            disabled
+                            style="background: #eaf2ff;
+                       color: #0d6efd;
+                       border: 1px solid #c9dcff;
+                       border-radius: 8px;">
+
+                        <i class="bi bi-printer me-1"></i>
+                        IMPRIMIR
+
+                    </button>
+
+                    <button type="button"
+                            class="btn-close btn-close-white ms-2"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar">
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- CUERPO -->
+            <div class="modal-body p-0"
+                 style="background: #e9edf3;">
+
+                <div id="cargandoPdfResolucion"
+                     class="text-center py-5">
+
+                    <div class="spinner-border text-primary mb-3"
+                         role="status">
+                    </div>
+
+                    <p class="text-secondary fw-semibold mb-0">
+                        Cargando resolución firmada...
+                    </p>
+
+                </div>
+
+                <iframe id="visorPdfResolucion"
+                        title="Resolución firmada"
+                        style="width: 100%;
+                               height: 72vh;
+                               border: none;
+                               display: none;
+                               background: white;">
+                </iframe>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+    window.usuarioImpresion = localStorage.getItem("loginNombre") || "Usuario no identificado";
+</script>
+
+<!-- LIBRERÍAS PARA GENERAR PDF -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+@section Scripts {
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/Publicidad/VerSolicitud.js" asp-append-version="true"></script>
+    <script src="~/js/Publicidad/AtenderResolucion.js" asp-append-version="true"></script>
+
+}

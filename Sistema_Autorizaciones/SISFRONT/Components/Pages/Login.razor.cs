@@ -12,66 +12,114 @@ namespace SISFRONT.Components.Pages {
         private string debugLog = "";
         private string _ipCliente = "Obteniendo IP...";
 
-        private async Task LoginUsuario() {
+
+        private async Task LoginUsuario()
+        {
             await _form.Validate();
 
-            if(_form.IsValid) {
-                IDialogReference loadingDialog = null;
+            if (!_form.IsValid)
+                return;
 
-                try {
-                    
-                    var parameters = new DialogParameters {
-                { "LoadingMessage", "Validando credenciales..." },
-                { "SecondaryMessage", "Espere un momento mientras verificamos." }
-            };
-                    var options = new DialogOptions {
-                        CloseButton = false,
-                        BackdropClick = false
-                    };
+            IDialogReference loadingDialog = null;
 
-                    loadingDialog = dialogS.Show<DialogLoading>("", parameters,options);
-                                        
-                    await Task.Delay(150);
+            try
+            {
+                var parameters = new DialogParameters
+        {
+            { "LoadingMessage", "Validando credenciales..." },
+            { "SecondaryMessage", "Espere un momento mientras verificamos." }
+        };
 
-                    string url = $"http://192.168.0.139:148/api/Sesiones/validate?user={log.user}&pass={log.pass}";
-                    //string url = $"http://localhost:5297/api/Sesiones/validate?user={log.user}&pass={log.pass}";
+                var options = new DialogOptions
+                {
+                    CloseButton = false,
+                    BackdropClick = false
+                };
 
+                loadingDialog = dialogS.Show<DialogLoading>("", parameters, options);
 
+                await Task.Delay(150);
 
-                    var response = await Http.PostAsync(url, null);
-                   
-                    if(response.IsSuccessStatusCode) {
-                        
-                       var json = await response.Content.ReadAsStringAsync();
-                        
-                       var result = JsonSerializer.Deserialize<rsLogin>(json, new JsonSerializerOptions {
-                            PropertyNameCaseInsensitive = true
-                        });
+                var respuesta = await JS.InvokeAsync<JsonElement>(
+                    "autenticarSISFRONT",
+                    log.user,
+                    log.pass
+                );
 
-                        if(result?.id_usuario != null) {
-                           
+                bool autenticado = respuesta.GetProperty("ok").GetBoolean();
 
-                          await SessionStorage.SetAsync("usuarioLogueado", result);
-                            loadingDialog?.Close();
-                            nav.NavigateTo("/home");
-                        }
+                string json = respuesta.GetProperty("body").GetString() ?? "";
 
-                        else {
-                            loadingDialog?.Close();
-                            await dialogS.ShowMessageBox("Acceso denegado", result?.mensaje ?? "Error desconocido", "OK");
+                if (!autenticado)
+                {
+                    string mensaje = "No se pudo autenticar.";
+
+                    try
+                    {
+                        using var documento = JsonDocument.Parse(json);
+
+                        if (documento.RootElement.TryGetProperty("mensaje", out var mensajeJson))
+                        {
+                            mensaje = mensajeJson.GetString() ?? mensaje;
                         }
                     }
-                    else {
-                        loadingDialog?.Close();
-                        await dialogS.ShowMessageBox("Error", "No se pudo autenticar", "OK");
+                    catch
+                    {
+                        if (!string.IsNullOrWhiteSpace(json))
+                            mensaje = json;
                     }
-                }
-                catch(Exception ex) {
+
                     loadingDialog?.Close();
-                    await dialogS.ShowMessageBox("Error crítico", ex.Message, "Cerrar");
+
+                    await dialogS.ShowMessageBox("Acceso denegado", mensaje, "OK");
+                    return;
+                }
+
+                var result = JsonSerializer.Deserialize<rsLogin>(
+                    json,
+                    new JsonSerializerOptions
+                    {
+                        PropertyNameCaseInsensitive = true
+                    }
+                );
+
+                if (result?.id_usuario != null)
+                {
+                    await SessionStorage.SetAsync("usuarioLogueado", result);
+
+                    await JS.InvokeVoidAsync(
+                        "localStorage.setItem",
+                        "loginNombre",
+                        result.login
+                    );
+
+                    loadingDialog?.Close();
+
+                    nav.NavigateTo("/home");
+                }
+                else
+                {
+                    loadingDialog?.Close();
+
+                    await dialogS.ShowMessageBox(
+                        "Acceso denegado",
+                        result?.mensaje ?? "No se pudo identificar al usuario.",
+                        "OK"
+                    );
                 }
             }
+            catch (Exception ex)
+            {
+                loadingDialog?.Close();
+
+                await dialogS.ShowMessageBox(
+                    "Error crítico",
+                    ex.Message,
+                    "Cerrar"
+                );
+            }
         }
+
 
 
     }

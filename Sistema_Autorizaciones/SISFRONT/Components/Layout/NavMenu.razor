@@ -69,7 +69,39 @@
                         new NavItem { Title = "Mapa Consultas", Href = "/conMaps", Icon = Icons.Material.Filled.Map },
                         //new NavItem { Title = "Consultas Grafico", Href = "/repgrafico", Icon = Icons.Material.Filled.Map }
                     }
-                },                
+                },        
+                
+new NavItem {
+    Title = "Publicidad",
+    Icon = Icons.Material.Filled.Campaign,
+    Children = new() {
+
+        new NavItem {
+    Title = "Administrados",
+    Href = "/Publicidad/Administrados",
+    Icon = Icons.Material.Filled.Groups
+},
+
+        new NavItem {
+            Title = "Solicitud",
+            Href = "/Publicidad/Solicitud",
+            Icon = Icons.Material.Filled.Assignment
+        },
+
+        new NavItem {
+    Title = "Ver solicitudes",
+    Href = "/Publicidad/VerSolicitud",
+    Icon = Icons.Material.Filled.FolderOpen
+},
+new NavItem {
+            Title = "Emitir certificado",
+            Href = "/Publicidad/EmiteCertificado",
+            Icon = Icons.Material.Filled.Verified
+        }
+
+    }
+},
+
                 /*
                 
                 new NavItem {
@@ -133,7 +165,15 @@
                 new NavItem { Title = "Mapa Consultas", Href = "/conMaps", Icon = Icons.Material.Filled.Map },
                 
             } 
+
+
+
         };
+
+
+
+
+
     }
 
     public class NavItem {

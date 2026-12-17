@@ -54,5 +54,17 @@ namespace SISFRONT.Service {
             }
         }
 
+
+        public async Task CerrarSesionAsync()
+        {
+            await _sessionStorage.DeleteAsync("usuarioLogueado");
+
+            UsuarioActual = new rsLogin();
+            SesionCargada = false;
+
+            IpCliente = "Desconocida";
+            HostCliente = "No Disponible";
+        }
+
     }
 }

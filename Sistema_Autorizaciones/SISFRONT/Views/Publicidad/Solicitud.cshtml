@@ -1,0 +1,1445 @@
+﻿@{
+    Layout = "~/Views/Shared/_PublicidadLayout.cshtml";
+}
+@Html.AntiForgeryToken()
+
+<link rel="stylesheet"
+      href="~/css/Publicidad/Solicitud.css"
+      asp-append-version="true" />
+
+
+
+
+<div class="container-fluid solicitud-publicidad">
+
+
+    <!-- =====================================================
+                BLOQUE: BÚSQUEDA DEL SOLICITANTE
+           ===================================================== -->
+
+    <div class="card border-primary mb-4" id="bloqueBusquedaSolicitante">
+
+        <div class="card-header encabezado-busqueda-solicitante">
+            <h6 class="mb-0">
+                <i class="bi bi-person-search me-2"></i>
+                BÚSQUEDA DEL SOLICITANTE
+            </h6>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-3 align-items-end">
+
+                <!-- DNI / CE -->
+                <div class="col-md-5">
+
+                    <label for="buscarSolicitanteDni" class="form-label fw-bold">
+                        DNI / CARNÉ DE EXTRANJERÍA
+                    </label>
+
+                    <input type="text"
+                           id="buscarSolicitanteDni"
+                           class="form-control"
+                           maxlength="15"
+                           placeholder="Ingrese DNI o CE">
+
+                </div>
+
+                <!-- RUC -->
+                <div class="col-md-5">
+
+                    <label for="buscarSolicitanteRuc" class="form-label fw-bold">
+                        RUC
+                    </label>
+
+                    <input type="text"
+                           id="buscarSolicitanteRuc"
+                           class="form-control"
+                           maxlength="13"
+                           placeholder="Ingrese RUC">
+
+                </div>
+
+                <!-- BOTÓN BUSCAR -->
+                <div class="col-md-2">
+
+                    <button type="button"
+                            id="btnBuscarSolicitante"
+                            class="btn btn-primary w-100">
+
+                        <i class="bi bi-search me-1"></i>
+                        Buscar
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- IDENTIFICADOR INTERNO DEL SOLICITANTE -->
+            <input type="hidden"
+                   id="idSolicitanteSeleccionado"
+                   value="">
+
+            <!-- RESULTADO DE LA BÚSQUEDA -->
+            <div id="resultadoBusquedaSolicitante" class="mt-2 d-none">
+
+                <div class="alert alert-success py-2 px-3 mb-0">
+
+                    <h6 class="fw-bold mb-2 small">
+                        <i class="bi bi-person-check-fill me-2"></i>
+                        DATOS DEL SOLICITANTE
+                    </h6>
+
+
+                    <div class="row g-2">
+
+                        <!-- PRIMERA FILA -->
+
+                        <div class="col-md-2">
+                            <label class="form-label fw-bold small mb-0">
+                                Tipo de persona
+                            </label>
+                            <div id="resultadoTipoPersona" class="small"></div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold small mb-0">
+                                Nombre del representante / Solicitante
+                            </label>
+                            <div id="resultadoNombreSolicitante" class="small"></div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold small mb-0">
+                                DNI / CE
+                            </label>
+                            <div id="resultadoDniSolicitante" class="small"></div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold small mb-0">
+                                RUC
+                            </label>
+                            <div id="resultadoRucSolicitante" class="small"></div>
+                        </div>
+
+                        <!-- SEGUNDA FILA -->
+                        <!-- SEGUNDA FILA -->
+
+                        <div class="col-md-2">
+                            <label class="form-label fw-bold small mb-0">
+                                Teléfono
+                            </label>
+                            <div id="resultadoTelefonoSolicitante" class="small"></div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold small mb-0">
+                                Correo electrónico
+                            </label>
+                            <div id="resultadoCorreoSolicitante" class="small"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small mb-0">
+                                Dirección
+                            </label>
+                            <div id="resultadoDireccionSolicitante" class="small"></div>
+                        </div>
+
+                        <!-- TERCERA FILA -->
+
+                        <div class="col-md-12 d-none" id="contenedorEmpresaSolicitante">
+                            <label class="form-label fw-bold small mb-0">
+                                Empresa a la que representa
+                            </label>
+                            <div id="resultadoEmpresaSolicitante" class="small"></div>
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+    <!-- FIN: BÚSQUEDA DEL SOLICITANTE -->
+
+    <div class="card shadow-sm">
+
+        <div class="card-header encabezado-registro-solicitud">
+            <h6 class="mb-0">
+                <i class="bi bi-file-earmark-plus me-2"></i>
+                REGISTRO DE SOLICITUD DE PUBLICIDAD EXTERIOR
+            </h6>
+        </div>
+
+        <div class="card-body">
+
+
+           
+
+
+            <!-- ETAPA 1: DATOS DEL EXPEDIENTE -->
+            <section id="datosExpediente" class="mb-4">
+
+                <h6 class="fw-bold mb-3">
+                    DATOS DEL EXPEDIENTE
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label for="numeroSolicitudExpediente"
+                               class="form-label">
+                            Número de solicitud de expediente
+                            <span class="text-danger">*</span>
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="numeroSolicitudExpediente"
+                               name="numeroSolicitudExpediente"
+                               required
+                               maxlength="50"
+                               placeholder="Ingrese el número de solicitud">
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label for="fechaExpediente"
+                               class="form-label">
+                            Fecha de expediente
+                            <span class="text-danger">*</span>
+                        </label>
+
+                        <input type="date"
+                               class="form-control"
+                               id="fechaExpediente"
+                               name="fechaExpediente"
+                               required>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- INDICADOR DE PROGRESO POR ETAPAS -->
+            <div class="stepper-container mb-4">
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <span class="fw-bold" id="textoEtapa">
+                        
+                    </span>
+
+                    <span class="text-muted" id="numeroEtapa">1 de 3</span>
+                </div>
+
+                <div class="stepper">
+
+                    <div class="step-item" id="paso1">
+                        <div class="step-circle" id="circuloPaso1">1</div>
+                        <div class="step-label">
+                            Detalles del elemento
+                        </div>
+                    </div>
+
+                    <div class="step-item" id="paso2">
+                        <div class="step-circle" id="circuloPaso2">2</div>
+                        <div class="step-label">
+                            Características
+                        </div>
+                    </div>
+
+                    <div class="step-item" id="paso3">
+                        <div class="step-circle" id="circuloPaso3">3</div>
+                        <div class="step-label">
+                            Revisión
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+
+            <!-- ETAPA 2: DETALLES DEL ELEMENTO -->
+            <section id="etapa2"
+                     class="etapa-solicitud d-none">
+
+                <h6 class="fw-bold mb-3">
+                    DETALLES DEL ELEMENTO DE PUBLICIDAD EXTERIOR
+                </h6>
+
+
+                <!-- PRIMER BLOQUE: TRES CAMPOS PRINCIPALES -->
+                <div class="row g-3">
+
+                    <!-- UBICACIÓN FÍSICA -->
+                    <div class="col-lg-4 col-md-6">
+                        <label for="ubicacionFisica" class="form-label fw-bold">
+                            UBICACIÓN FÍSICA <span class="text-danger">*</span>
+                        </label>
+
+                        <select class="form-select"
+                                id="ubicacionFisica"
+                                name="ubicacionFisica"
+                                required>
+                            <option value="">Seleccione ubicación</option>
+                            <option value="AZOTEA">AZOTEA</option>
+                            <option value="MAMPARA">MAMPARA</option>
+                            <option value="MARQUESINAS">MARQUESINAS</option>
+                            <option value="ADOSADO AL CANOPY">ADOSADO AL CANOPY</option>
+                            <option value="FACHADA DEL PREDIO">FACHADA DEL PREDIO</option>
+                            <option value="PROPIEDAD PRIVADA">PROPIEDAD PRIVADA</option>
+                            <option value="VÍA LOCAL">VÍA LOCAL</option>
+                            <option value="ADOSADO A LA FACHADA DEL PREDIO">ADOSADO A LA FACHADA DEL PREDIO</option>
+                            <option value="ADOSADO AL ALFÉIZAR">ADOSADO AL ALFÉIZAR</option>
+                            <option value="ESCAPARATE">ESCAPARATE</option>
+                            <option value="VEHÍCULO">VEHÍCULO</option>
+                            <option value="OTROS">OTROS</option>
+                        </select>
+
+                        <div id="contenedorUbicacionOtros" class="mt-2 d-none">
+                            <input type="text"
+                                   class="form-control"
+                                   id="descripcionUbicacionOtros"
+                                   name="descripcionUbicacionOtros"
+                                   maxlength="200"
+                                   placeholder="Especifique otra ubicación">
+                        </div>
+                    </div>
+
+                    <!-- TIPOLOGÍA -->
+                    <div class="col-lg-4 col-md-6">
+                        <label for="tipologiaPublicidad" class="form-label fw-bold">
+                            TIPOLOGÍAS DE ELEMENTOS <span class="text-danger">*</span>
+                        </label>
+
+                        <select class="form-select"
+                                id="tipologiaPublicidad"
+                                name="tipologiaPublicidad"
+                                required>
+                            <option value="">Seleccione tipología</option>
+                            <option value="AFICHE">AFICHE</option>
+                            <option value="TÓTEM">TÓTEM</option>
+                            <option value="PANEL SIMPLE">PANEL SIMPLE</option>
+                            <option value="RÓTULO ADHESIVO">RÓTULO ADHESIVO</option>
+                            <option value="PANEL MONUMENTAL">PANEL MONUMENTAL</option>
+                            <option value="PANEL MONUMENTAL UNIPOLAR">PANEL MONUMENTAL UNIPOLAR</option>
+                            <option value="CARTELERA O VALLAS">CARTELERA O VALLAS</option>
+                            <option value="PLANCHETA PUBLICITARIA">PLANCHETA PUBLICITARIA</option>
+                            <option value="BANDEROLA">BANDEROLA</option>
+                            <option value="BANDEROLA DE CAMPAÑA">BANDEROLA DE CAMPAÑA</option>
+                            <option value="BANDEROLA DE EVENTO TEMPORAL">BANDEROLA DE EVENTO TEMPORAL</option>
+                            <option value="ELEMENTO PUBLICITARIO EN TOLDO">ELEMENTO PUBLICITARIO EN TOLDO</option>
+                            <option value="OTROS">OTROS</option>
+                        </select>
+
+                        <div id="contenedorTipologiaOtros" class="mt-2 d-none">
+                            <input type="text"
+                                   class="form-control"
+                                   id="descripcionTipologiaOtros"
+                                   name="descripcionTipologiaOtros"
+                                   maxlength="200"
+                                   placeholder="Especifique otra tipología">
+                        </div>
+                    </div>
+
+                    <!-- CLASIFICACIÓN TÉCNICA -->
+                    <div class="col-lg-4 col-md-6">
+                        <label for="clasificacionTecnica" class="form-label fw-bold">
+                            CLASIFICACIÓN TÉCNICA <span class="text-danger">*</span>
+                        </label>
+
+                        <select class="form-select"
+                                id="clasificacionTecnica"
+                                name="clasificacionTecnica"
+                                required>
+                            <option value="">Seleccione clasificación</option>
+                            <option value="SENCILLO">SENCILLO</option>
+                            <option value="ILUMINADO">ILUMINADO</option>
+                            <option value="LUMINOSO">LUMINOSO</option>
+                            <option value="ESPECIAL">ESPECIAL</option>
+                            <option value="OTROS">OTROS</option>
+                        </select>
+
+                        <div id="contenedorClasificacionOtros" class="mt-2 d-none">
+                            <input type="text"
+                                   class="form-control"
+                                   id="descripcionClasificacionOtros"
+                                   name="descripcionClasificacionOtros"
+                                   maxlength="200"
+                                   placeholder="Especifique otra clasificación">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- SEGUNDO BLOQUE: APARECE AL COMPLETAR LOS TRES PRIMEROS -->
+                <div id="bloqueCamposAdicionales" class="row g-3 mt-3 d-none">
+
+                    <!-- ESTRUCTURA O MARCO -->
+                    <div class="col-lg-4 col-md-6">
+
+                        <label for="estructuraMarco" class="form-label fw-bold">
+                            ESTRUCTURA O MARCO <span class="text-danger">*</span>
+                        </label>
+
+                        <select class="form-select"
+                                id="estructuraMarco"
+                                name="estructuraMarco"
+                                required>
+
+                            <option value="">Seleccione estructura</option>
+                            <option value="MADERA O SIMILAR">MADERA O SIMILAR</option>
+                            <option value="METÁLICA">METÁLICA</option>
+                            <option value="OTROS">OTROS</option>
+
+                        </select>
+
+                        <div id="contenedorEstructuraOtros" class="mt-2 d-none">
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="descripcionEstructuraOtros"
+                                   name="descripcionEstructuraOtros"
+                                   maxlength="200"
+                                   placeholder="Especifique otra estructura">
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MATERIAL PREDOMINANTE -->
+                    <div class="col-lg-4 col-md-6">
+
+                        <label for="materialPredominante" class="form-label fw-bold">
+                            MATERIAL PREDOMINANTE <span class="text-danger">*</span>
+                        </label>
+
+                        <select class="form-select"
+                                id="materialPredominante"
+                                name="materialPredominante"
+                                required>
+
+                            <option value="">Seleccione material</option>
+                            <option value="ACRÍLICO">ACRÍLICO</option>
+                            <option value="PANAFLEX">PANAFLEX</option>
+                            <option value="VINIL ADHESIVO">VINIL ADHESIVO</option>
+                            <option value="MDF">MDF</option>
+                            <option value="LONA">LONA</option>
+                            <option value="PLASTIFICADO">PLASTIFICADO</option>
+                            <option value="OTROS">OTROS</option>
+
+                        </select>
+
+                        <div id="contenedorMaterialOtros" class="mt-2 d-none">
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="descripcionMaterialOtros"
+                                   name="descripcionMaterialOtros"
+                                   maxlength="200"
+                                   placeholder="Especifique otro material">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- TERCER BLOQUE: UBICACIÓN GEOGRÁFICA -->
+                <div id="bloqueUbicacionGeografica" class="row g-3 mt-3 d-none w-100 mx-0">
+
+                    <!-- UBICACIÓN GEOGRÁFICA -->
+                    <div class="col-12 mt-4">
+
+                        <hr>
+
+                        <h6 class="fw-bold text-primary">
+                            UBICACIÓN GEOGRÁFICA
+                        </h6>
+
+                    </div>
+
+                    <!-- DIRECCIÓN (Se estira para ocupar el espacio) -->
+                    <div class="col-lg col-md-6">
+
+                        <label for="direccionGeografica" class="form-label fw-bold">
+                            DIRECCIÓN <span class="text-danger">*</span>
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="direccionGeografica"
+                               name="direccionGeografica"
+                               maxlength="250"
+                               placeholder="Ingrese la dirección"
+                               required>
+
+                    </div>
+
+                    <!-- ZONA URBANA (Se estira para ocupar el espacio) -->
+                    <div class="col-lg col-md-6">
+
+                        <label for="zonaUrbana" class="form-label fw-bold">
+                            ZONA URBANA <span class="text-danger">*</span>
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="zonaUrbana"
+                               name="zonaUrbana"
+                               maxlength="150"
+                               placeholder="Ingrese la zona urbana"
+                               required>
+
+                    </div>
+
+                    <!-- ZONIFICACIÓN (Se estira para ocupar el espacio) -->
+                    <div class="col-lg col-md-6">
+
+                        <label for="zonificacion" class="form-label fw-bold">
+                            ZONIFICACIÓN <span class="text-danger">*</span>
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="zonificacion"
+                               name="zonificacion"
+                               maxlength="150"
+                               placeholder="Ingrese la zonificación"
+                               required>
+
+                    </div>
+                    <!-- COORDENADAS -->
+                    <div class="col-lg col-md-6">
+
+                        <label for="coordenadasPub" class="form-label fw-bold">
+                            COORDENADAS
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="coordenadasPub"
+                               name="coordenadasPub"
+                               maxlength="500"
+                               placeholder="Ingrese las coordenadas">
+
+                    </div>
+
+                    <!-- UBICACIÓN EN EL MAPA (Alineado perfectamente con los inputs) -->
+                    <div class="col-lg-auto col-md-12 d-flex flex-column justify-content-end">
+
+                        <div>
+                            <button type="button"
+                                    id="btnVerMapa"
+                                    class="btn btn-outline-primary"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#modalMapa">
+
+                                <i class="bi bi-geo-alt-fill me-1"></i>
+                                Ver mapa
+
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CUARTO BLOQUE: DIMENSIONES O MEDIDAS -->
+                <div id="bloqueDimensiones" class="row g-3 mt-3 d-none">
+
+                    <div class="col-12">
+                        <hr>
+
+                        <h6 class="fw-bold text-primary">
+                            DIMENSIONES O MEDIDAS
+                        </h6>
+                    </div>
+
+                    <!-- BASE -->
+                    <div class="col-lg-3 col-md-6">
+
+                        <label for="medidaBase" class="form-label fw-bold">
+                            BASE (m) <span class="text-danger">*</span>
+                        </label>
+
+                        <input type="number"
+                               class="form-control"
+                               id="medidaBase"
+                               name="medidaBase"
+                               min="0.01"
+                               step="0.01"
+                               placeholder="Ingrese la base"
+                               required>
+
+                    </div>
+
+                    <!-- ALTURA -->
+                    <div class="col-lg-3 col-md-6">
+
+                        <label for="medidaAltura" class="form-label fw-bold">
+                            ALTURA (m) <span class="text-danger">*</span>
+                        </label>
+
+                        <input type="number"
+                               class="form-control"
+                               id="medidaAltura"
+                               name="medidaAltura"
+                               min="0.01"
+                               step="0.01"
+                               placeholder="Ingrese la altura"
+                               required>
+
+                    </div>
+
+                    <!-- ÁREA -->
+                    <div class="col-lg-3 col-md-6">
+
+                        <label for="medidaArea" class="form-label fw-bold">
+                            ÁREA (m²)
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="medidaArea"
+                               name="medidaArea"
+                               placeholder="Calculando"
+                               readonly>
+
+
+                    </div>
+
+                    <!-- CARAS -->
+                    <div class="col-lg-3 col-md-6">
+
+                        <label for="numeroCaras" class="form-label fw-bold">
+                            CARAS <span class="text-danger">*</span>
+                        </label>
+
+                        <input type="number"
+                               class="form-control"
+                               id="numeroCaras"
+                               name="numeroCaras"
+                               min="1"
+                               step="1"
+                               placeholder="Ingrese el número de caras"
+                               required>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- QUINTO BLOQUE: TEMPORALIDAD -->
+                <div id="bloqueTemporalidad" class="row g-3 mt-3 d-none">
+
+                    <div class="col-12">
+                        <hr>
+
+                        <h6 class="fw-bold text-primary">
+                            TEMPORALIDAD <span class="text-danger">*</span>
+                        </h6>
+                    </div>
+
+                    <!-- TIPO DE TEMPORALIDAD -->
+                    <div class="col-lg-4 col-md-6">
+
+                        <label for="tipoTemporalidad" class="form-label fw-bold">
+                            TIPO DE TEMPORALIDAD <span class="text-danger">*</span>
+                        </label>
+
+                        <select class="form-select"
+                                id="tipoTemporalidad"
+                                name="tipoTemporalidad"
+                                required>
+
+                            <option value="">Seleccione temporalidad</option>
+                            <option value="INDEFINIDO">INDEFINIDO</option>
+                            <option value="TEMPORAL">TEMPORAL</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- CONTENEDOR DE FECHAS -->
+                    <div id="contenedorFechasTemporalidad"
+                         class="col-lg-8 row g-3 mt-0 d-none">
+
+                        <!-- FECHA DE INICIO -->
+                        <div class="col-lg-4 col-md-6">
+
+                            <label for="fechaInicioTemporalidad" class="form-label fw-bold">
+                                FECHA DE INICIO <span class="text-danger">*</span>
+                            </label>
+
+                            <input type="date"
+                                   class="form-control"
+                                   id="fechaInicioTemporalidad"
+                                   name="fechaInicioTemporalidad">
+
+                        </div>
+
+                        <!-- FECHA FINAL -->
+                        <div class="col-lg-4 col-md-6">
+
+                            <label for="fechaFinalTemporalidad" class="form-label fw-bold">
+                                FECHA FINAL <span class="text-danger">*</span>
+                            </label>
+
+                            <input type="date"
+                                   class="form-control"
+                                   id="fechaFinalTemporalidad"
+                                   name="fechaFinalTemporalidad">
+
+                        </div>
+
+                        <!-- NÚMERO DE DÍAS -->
+                        <div class="col-lg-4 col-md-6">
+
+                            <label for="numeroDiasTemporalidad" class="form-label fw-bold">
+                                NÚMERO DE DÍAS
+                            </label>
+
+                            <input type="number"
+                                   class="form-control"
+                                   id="numeroDiasTemporalidad"
+                                   name="numeroDiasTemporalidad"
+                                   placeholder="Calculando"
+                                   readonly>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SEXTO BLOQUE: HORARIO DE FUNCIONAMIENTO -->
+                <div id="contenedorHorarioFuncionamiento" class="row g-3 mt-3 d-none">
+
+                    <div class="col-12">
+                        <hr>
+                        <h6 class="fw-bold text-primary">
+                            HORARIO DE FUNCIONAMIENTO (PRENDIDO)
+                            <span class="text-danger">*</span>
+                        </h6>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="horarioFuncionamiento" class="form-label fw-bold">
+                            HORARIO DE FUNCIONAMIENTO
+                            <span class="text-danger">*</span>
+                        </label>
+
+                        <textarea class="form-control"
+                                  id="horarioFuncionamiento"
+                                  name="horarioFuncionamiento"
+                                  rows="3"
+                                  maxlength="500"
+                                  placeholder="Ejemplo:
+L-J: 07:00-22:00 HORAS
+V-S: 07:00-22:00 HORAS
+D-Feriados: 09:00-22:00 HORAS"></textarea>
+
+                        <small class="text-muted">
+                            Indique los días y horarios de funcionamiento del elemento publicitario.
+                        </small>
+                    </div>
+
+                </div>
+
+                <!-- BLOQUE: LEYENDA -->
+                <div id="bloqueLeyenda" class="row g-3 mt-3 d-none">
+
+                    <div class="col-12">
+                        <hr>
+
+                        <label for="leyendaPub" class="form-label fw-bold">
+                            LEYENDA DEL ELEMENTO PUBLICITARIO
+                            <span class="text-danger">*</span>
+                        </label>
+
+                        <textarea class="form-control"
+                                  id="leyendaPub"
+                                  name="leyendaPub"
+                                  rows="3"
+                                  maxlength="500"
+                                  placeholder="Ingrese la leyenda del elemento publicitario"></textarea>
+
+                        <small class="text-muted">
+                            Ingrese el texto que aparecerá en el elemento publicitario.
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <!-- SEXTO BLOQUE: LICENCIA DE FUNCIONAMIENTO -->
+                <div id="bloqueLicenciaFuncionamiento" class="row g-3 mt-3 d-none">
+
+                    <div class="col-12">
+                        <hr>
+                        <h6 class="fw-bold text-primary">
+                            LICENCIA DE FUNCIONAMIENTO VIGENTE
+                            <span class="text-muted fw-normal">(OPCIONAL)</span>
+                        </h6>
+                    </div>
+
+                    <!-- NÚMERO DE LICENCIA -->
+                    <div class="col-lg-4 col-md-6">
+                        <label for="numeroLicencia" class="form-label fw-bold">
+                            NÚMERO DE LICENCIA
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               id="numeroLicencia"
+                               name="numeroLicencia"
+                               placeholder="Ingrese el número de licencia">
+                    </div>
+
+                    <!-- AÑO -->
+                    <div class="col-lg-4 col-md-6">
+                        <label for="anioLicencia" class="form-label fw-bold">
+                            AÑO
+                        </label>
+                        <input type="number"
+                               class="form-control"
+                               id="anioLicencia"
+                               name="anioLicencia"
+                               placeholder="Ingrese el año"
+                               min="1900"
+                               max="2100">
+                    </div>
+
+                    <!-- DISTRITO -->
+                    <div class="col-lg-4 col-md-6">
+                        <label for="distritoLicencia" class="form-label fw-bold">
+                            DISTRITO
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               id="distritoLicencia"
+                               name="distritoLicencia"
+                               placeholder="Ingrese el distrito">
+                    </div>
+
+                </div>
+
+
+
+                <div class="d-flex justify-content-between mt-4">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            onclick="retrocederEtapa(2)">
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Anterior
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-primary"
+                            id="btnContinuarEtapa2"
+                            onclick="avanzarEtapa(2)"
+                            disabled>
+                        Continuar
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </button>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- MODAL PARA VISUALIZAR GOOGLE MAPS -->
+            <div class="modal fade"
+                 id="modalMapa"
+                 tabindex="-1"
+                 aria-labelledby="tituloModalMapa"
+                 aria-hidden="true">
+
+                <div class="modal-dialog modal-dialog-centered modal-xl">
+
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+
+                            <h5 class="modal-title fw-bold" id="tituloModalMapa">
+                                <i class="bi bi-geo-alt-fill text-primary me-2"></i>
+                                UBICACIÓN GEOGRÁFICA
+                            </h5>
+
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="modal"
+                                    aria-label="Cerrar">
+                            </button>
+
+                        </div>
+
+                        <div class="modal-body p-2">
+
+                            <iframe id="iframeMapa"
+                                    width="100%"
+                                    height="450"
+                                    style="border:0; border-radius:8px;"
+                                    allowfullscreen
+                                    loading="lazy">
+                            </iframe>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+
+
+            <!-- ETAPA 3: CARACTERÍSTICAS -->
+            <section id="etapa3" class="etapa-solicitud d-none">
+
+                <!-- BLOQUE: REQUISITOS PRESENTADOS EN EL EXPEDIENTE -->
+                <div id="bloqueRequisitosExpediente" class="row g-3">
+
+                    <div class="col-12">
+                        <h5 class="fw-bold text-primary">
+                            REQUISITOS PRESENTADOS EN EL EXPEDIENTE
+                        </h5>
+                        <hr>
+                    </div>
+
+                    <!-- BIENES DE DOMINIO PRIVADO -->
+                    <div class="col-12">
+
+                        <div class="card shadow-sm">
+
+                            <div class="card-header encabezado-bienes-privado">
+                                <h6 class="mb-0">
+                                    BIENES DE DOMINIO PRIVADO
+                                </h6>
+                            </div>
+
+                            <div class="card-body">
+
+                                <!-- PRIMER CHECKLIST: REQUISITOS GENERALES -->
+                                <!-- REQUISITOS GENERALES: CARGA DINÁMICA -->
+                                <div id="contenedorRequisitosBienesPrivado"></div>
+
+
+                                <!-- SEGUNDO CHECKLIST: REQUISITOS ESTRUCTURALES -->
+
+                                <div id="bloqueRequisitosEstructurales"
+                                     class="col-12 d-none mb-3">
+
+                                    <div class="card shadow-sm">
+
+                                        <div class="card-header encabezado-requisitos-estructurales">
+                                            <h6 class="mb-0">
+                                                REQUISITOS TÉCNICOS ADICIONALES
+                                            </h6>
+                                        </div>
+
+                                        <div class="card-body">
+
+                                            <!-- REQUISITOS ESTRUCTURALES: CARGA DINÁMICA -->
+                                            <div id="contenedorRequisitosEstructurales"></div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <!-- TERCER CHECKLIST: REQUISITOS TÉCNICOS ELÉCTRICOS -->
+
+                                <div id="bloqueRequisitosElectricos"
+                                     class="col-12 d-none mb-3">
+
+                                    <div class="card shadow-sm">
+
+                                        <div class="card-header encabezado-requisitos-electricos">
+                                            <h6 class="mb-0">
+                                                REQUISITOS TÉCNICOS ELÉCTRICOS
+                                            </h6>
+                                        </div>
+
+                                        <div class="card-body">
+
+                                            <!-- REQUISITOS ELÉCTRICOS: CARGA DINÁMICA -->
+                                            <div id="contenedorRequisitosElectricos"></div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <!-- CUARTO CHECKLIST: AFICHES Y BANDEROLAS TEMPORALES -->
+
+                                <div id="bloqueRequisitosTemporales"
+                                     class="col-12 d-none mb-3">
+
+                                    <div class="card shadow-sm">
+
+                                        <div class="card-header encabezado-requisitos-temporales">
+                                            <h6 class="mb-0">
+                                                REQUISITOS PARA AFICHES Y BANDEROLAS
+                                                DE CAMPAÑAS O EVENTOS TEMPORALES
+                                            </h6>
+                                        </div>
+
+                                        <div class="card-body">
+
+                                            <!-- REQUISITOS TEMPORALES: CARGA DINÁMICA -->
+                                            <div id="contenedorRequisitosTemporales"></div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div> <!-- Cierre card-body de BIENES DE DOMINIO PRIVADO -->
+
+                        </div> <!-- Cierre card de BIENES DE DOMINIO PRIVADO -->
+
+                    </div> <!-- Cierre col-12 de BIENES DE DOMINIO PRIVADO -->
+
+
+                    <!-- VÍAS LOCALES -->
+                    <div id="bloqueViasLocales" class="col-12 d-none">
+
+                        <div class="card shadow-sm">
+
+                            <div class="card-header encabezado-vias-locales">
+                                <h6 class="mb-0">
+                                    VÍAS LOCALES
+                                </h6>
+                            </div>
+
+                            <div class="card-body">
+
+                                <!-- REQUISITOS DE VÍAS LOCALES: CARGA DINÁMICA -->
+                                <div id="contenedorRequisitosViasLocales"></div>
+
+
+
+                                <!-- REQUISITOS TÉCNICOS ESTRUCTURALES PARA VÍAS LOCALES -->
+                                <div id="bloqueRequisitosEstructuralesViasLocales"
+                                     class="mt-4 d-none">
+
+                                    <div class="card shadow-sm">
+
+                                        <div class="card-header encabezado-estructurales-vias-locales">
+                                            <h6 class="mb-0">
+                                                REQUISITOS TÉCNICOS ESTRUCTURALES
+                                            </h6>
+                                        </div>
+
+                                        <div class="card-body">
+
+                                            <!-- 1. MEMORIA DESCRIPTIVA DE ESTRUCTURAS -->
+                                            <!-- REQUISITOS ESTRUCTURALES DE VÍAS LOCALES: CARGA DINÁMICA -->
+                                            <div id="contenedorRequisitosEstructuralesViasLocales"></div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <!-- REQUISITOS TÉCNICOS ELÉCTRICOS PARA VÍAS LOCALES -->
+                                <div id="bloqueRequisitosElectricosViasLocales"
+                                     class="mt-4 d-none">
+
+                                    <div class="card shadow-sm">
+
+                                        <div class="card-header encabezado-electricos-vias-locales">
+                                            <h6 class="mb-0">
+                                                REQUISITOS TÉCNICOS ELÉCTRICOS
+                                            </h6>
+                                        </div>
+
+                                        <div class="card-body">
+
+                                            <!-- 1. CARTA DE FACTIBILIDAD ELÉCTRICA -->
+                                            <!-- REQUISITOS ELÉCTRICOS DE VÍAS LOCALES: CARGA DINÁMICA -->
+                                            <div id="contenedorRequisitosElectricosViasLocales"></div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div> <!-- Cierre bloqueRequisitosExpediente -->
+                <!-- BOTONES DE NAVEGACIÓN -->
+
+                <div class="d-flex justify-content-between mt-4">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            onclick="retrocederEtapa(3)">
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Anterior
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-primary"
+                            onclick="avanzarEtapa(3)"
+                            disabled>
+                        Continuar
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </button>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ETAPA 4: REVISIÓN -->
+            <section id="etapa4"
+                     class="etapa-solicitud d-none">
+
+                <h6 class="fw-bold mb-3">
+                    REVISIÓN DE LA SOLICITUD
+                </h6>
+
+                <div id="resumenSolicitud"
+                     class="border rounded p-3">
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            onclick="retrocederEtapa(4)">
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Anterior
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-success"
+                            id="btnRegistrarSolicitud">
+                        <i class="bi bi-save me-2"></i>
+                        Registrar solicitud
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     CONSTANCIA DE REGISTRO DE SOLICITUD
+===================================================== -->
+
+<div id="constanciaSolicitud" class="d-none">
+
+    <div class="constancia-documento">
+
+
+        <!-- ENCABEZADO -->
+        <div class="constancia-encabezado mb-4">
+
+            <img src="~/img/Solicitud/logo_ate.png"
+                 asp-append-version="true"
+                 alt="Logo Municipalidad de Ate"
+                 class="constancia-logo">
+
+            <div class="constancia-titulo">
+
+                <h5 class="fw-bold mb-1">
+                    CONSTANCIA DE SOLICITUD DE PUBLICIDAD EXTERIOR
+                </h5>
+
+                <div class="constancia-subgerencia">
+                    SUBGERENCIA DE COMERCIO Y LICENCIAS
+                </div>
+
+                <div class="numero-solicitud-encabezado">
+
+                    <p class="mb-0">NÚMERO DE SOLICITUD</p>
+
+                    <h3 class="fw-bold text-primary mb-0"
+                        id="constanciaNumeroSolicitud">
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- INTRODUCCIÓN -->
+        <p class="constancia-introduccion mb-4">
+            Se deja constancia de que se ha registrado satisfactoriamente
+            la solicitud de publicidad exterior, cuyos datos se detallan
+            a continuación:
+        </p>
+
+        <!-- DATOS DEL REGISTRO -->
+        <div class="constancia-seccion">
+            <h6 class="fw-bold">
+                DATOS DEL REGISTRO
+            </h6>
+
+            <div class="constancia-bloque">
+                <div class="row">
+
+                    <div class="col-4 mb-2">
+                        <strong>Fecha y hora de registro:</strong>
+                        <div id="constanciaFechaRegistro"></div>
+                    </div>
+
+                    <div class="col-4 mb-2">
+                        <strong>Número de expediente:</strong>
+                        <div id="constanciaNumeroExpediente"></div>
+                    </div>
+
+                    <div class="col-4 mb-2">
+                        <strong>Fecha de expediente:</strong>
+                        <div id="constanciaFechaExpediente"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- DATOS DEL SOLICITANTE -->
+        <h6 class="fw-bold border-bottom pb-2 mt-4">
+            DATOS DEL SOLICITANTE
+        </h6>
+
+        <div class="constancia-bloque">
+            <div class="row mb-3">
+
+                <!-- FILA 1 -->
+                <div class="col-4 mb-2">
+                    <strong>Tipo de persona:</strong>
+                    <div id="constanciaTipoPersona"></div>
+                </div>
+
+                <div class="col-4 mb-2">
+                    <strong>Solicitante / Representante:</strong>
+                    <div id="constanciaNombreSolicitante"></div>
+                </div>
+
+                <div class="col-4 mb-2">
+                    <strong>DNI / CE:</strong>
+                    <div id="constanciaDni"></div>
+                </div>
+
+                <!-- FILA 2 -->
+                <div class="col-4 mb-2">
+                    <strong>Correo electrónico:</strong>
+                    <div id="constanciaCorreo"></div>
+                </div>
+
+                <div class="col-4 mb-2">
+                    <strong>Teléfono:</strong>
+                    <div id="constanciaTelefono"></div>
+                </div>
+
+                <div class="col-4 mb-2">
+                    <strong>Dirección:</strong>
+                    <div id="constanciaDireccion"></div>
+                </div>
+
+                <!-- FILA 3 -->
+                <div class="col-4 mb-2">
+                    <strong>RUC:</strong>
+                    <div id="constanciaRuc"></div>
+                </div>
+
+                <div class="col-4 mb-2">
+                    <strong>Empresa:</strong>
+                    <div id="constanciaEmpresa"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DATOS DEL ELEMENTO PUBLICITARIO -->
+        <h6 class="fw-bold border-bottom pb-2 mt-4">
+            DATOS DEL ELEMENTO PUBLICITARIO
+        </h6>
+
+        <div class="constancia-bloque">
+            <div class="row mb-3">
+
+                <div class="col-6 mb-2">
+                    <strong>Ubicación física:</strong>
+                    <div id="constanciaUbicacionFisica"></div>
+                </div>
+
+                <div class="col-6 mb-2">
+                    <strong>Tipología:</strong>
+                    <div id="constanciaTipologia"></div>
+                </div>
+
+                <div class="col-6 mb-2">
+                    <strong>Clasificación técnica:</strong>
+                    <div id="constanciaClasificacion"></div>
+                </div>
+
+                <div class="col-6 mb-2">
+                    <strong>Estructura o marco:</strong>
+                    <div id="constanciaEstructura"></div>
+                </div>
+
+                <div class="col-6 mb-2">
+                    <strong>Material predominante:</strong>
+                    <div id="constanciaMaterial"></div>
+                </div>
+
+                <div class="col-6 mb-2">
+                    <strong>Dirección:</strong>
+                    <div id="constanciaDireccionGeografica"></div>
+                </div>
+
+                <div class="col-6 mb-2">
+                    <strong>Zona urbana:</strong>
+                    <div id="constanciaZonaUrbana"></div>
+                </div>
+
+                <div class="col-6 mb-2">
+                    <strong>Zonificación:</strong>
+                    <div id="constanciaZonificacion"></div>
+                </div>
+
+                <div class="col-3 mb-2">
+                    <strong>Base:</strong>
+                    <div id="constanciaMedidaBase"></div>
+                </div>
+
+                <div class="col-3 mb-2">
+                    <strong>Altura:</strong>
+                    <div id="constanciaMedidaAltura"></div>
+                </div>
+
+                <div class="col-3 mb-2">
+                    <strong>Área:</strong>
+                    <div id="constanciaMedidaArea"></div>
+                </div>
+
+                <div class="col-3 mb-2">
+                    <strong>Caras:</strong>
+                    <div id="constanciaNumeroCaras"></div>
+                </div>
+
+                <div class="col-3 mb-2">
+                    <strong>Temporalidad:</strong>
+                    <div id="constanciaTemporalidad"></div>
+                </div>
+
+                <div class="col-6 mb-2">
+                    <strong>Fecha de inicio:</strong>
+                    <div id="constanciaFechaInicio"></div>
+                </div>
+
+                <div class="col-6 mb-2">
+                    <strong>Fecha final:</strong>
+                    <div id="constanciaFechaFinal"></div>
+                </div>
+
+                <div class="col-12 mb-2">
+                    <strong>Horario de funcionamiento:</strong>
+                    <div id="constanciaHorario"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- AVISO IMPORTANTE -->
+        <div class="constancia-aviso mt-4">
+            <p class="fw-bold mb-1">
+                IMPORTANTE
+            </p>
+
+            <p class="mb-0">
+                La presente constancia acredita únicamente la recepción
+                y registro de la solicitud. No constituye autorización
+                para instalar ni operar el elemento publicitario.
+            </p>
+        </div>
+
+        <!-- PIE DE CONSTANCIA -->
+        <div class="constancia-info-impresion text-center mt-5">
+            <small>
+                Documento generado electrónicamente por el sistema
+                de registro de solicitudes de publicidad exterior.
+            </small>
+        </div>
+
+    </div>
+
+    <!-- BOTONES -->
+    <div class="d-flex justify-content-center gap-2 mt-4 no-imprimir">
+
+        <button type="button"
+                id="btnImprimirConstanciaSolicitud"
+                class="btn btn-exportar">
+
+            <i class="bi bi-printer me-2"></i>
+            Exportar
+
+        </button>
+
+        <button type="button"
+                class="btn btn-outline-secondary"
+                onclick="window.location.reload()">
+
+            <i class="bi bi-plus-circle me-2"></i>
+            Nueva solicitud
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+@section Scripts {
+
+    <script src="~/js/Publicidad/Solicitud.js"
+            asp-append-version="true"></script>
+
+}

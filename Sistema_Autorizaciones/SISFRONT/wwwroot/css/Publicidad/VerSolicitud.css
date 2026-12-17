@@ -1,0 +1,1599 @@
+﻿
+/* =========================================================
+   PANEL PRINCIPAL - VER SOLICITUDES
+========================================================= */
+
+.panel-solicitudes {
+    background-color: #ffffff;
+    border: 1px solid #e5eaf0;
+    border-radius: 14px;
+    padding: 15px 28px 28px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+    min-height: 300px;
+}
+
+/* TÍTULO */
+
+.titulo-solicitudes {
+    color: #243b53;
+    font-size: 1.45rem;
+    font-weight: 700;
+}
+
+
+
+
+
+    /* =========================================================
+   PANEL DE BÚSQUEDA
+========================================================= */
+
+    #contenedorTablaSolicitudes .card {
+        border: 1px solid #e7ebf2 !important;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(15, 23, 42, .04) !important;
+    }
+
+    #contenedorTablaSolicitudes .card-body {
+        padding: 22px;
+    }
+
+    #contenedorTablaSolicitudes .card h6 {
+        color: #23344d;
+        font-size: 14px;
+    }
+
+    #contenedorTablaSolicitudes .form-label {
+        color: #34445c;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 7px;
+    }
+
+    #contenedorTablaSolicitudes .form-control {
+        min-height: 43px;
+        padding: 10px 13px;
+        border: 1px solid #dce2eb;
+        border-radius: 8px;
+        background-color: #fff;
+        color: #34445c;
+        font-size: 13px;
+        box-shadow: none;
+        transition: all .2s ease;
+    }
+
+        #contenedorTablaSolicitudes .form-control::placeholder {
+            color: #a8b1bf;
+            font-size: 12px;
+        }
+
+        #contenedorTablaSolicitudes .form-control:focus {
+            border-color: #4389e8;
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, .10);
+        }
+
+/* BOTONES DE BÚSQUEDA */
+
+#btnBuscarSolicitudes {
+    min-height: 40px;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    background: #1761bd;
+    border-color: #1761bd;
+    transition: all .2s ease;
+}
+
+    #btnBuscarSolicitudes:hover {
+        background: #104b96;
+        border-color: #104b96;
+        transform: translateY(-1px);
+    }
+
+#btnLimpiarBusquedaSolicitudes {
+    min-height: 40px;
+    min-width: 42px;
+    border-radius: 8px;
+    border-color: #dce2eb;
+    color: #596579;
+    transition: all .2s ease;
+}
+
+    #btnLimpiarBusquedaSolicitudes:hover {
+        background-color: #eef1f5;
+        transform: translateY(-1px);
+    }
+
+/* =========================================================
+   CONTENEDOR DE TABLA
+========================================================= */
+
+#contenedorTablaSolicitudes .tabla-administrados-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#contenedorTablaSolicitudes .contenedor-tabla-scroll-administrados {
+    width: 100%;
+    max-height: 25.5rem;
+    overflow-y: auto;
+    overflow-x: auto;
+    position: relative;
+    scrollbar-gutter: stable;
+}
+
+/* =========================================================
+   TABLA PRINCIPAL
+========================================================= */
+
+#contenedorTablaSolicitudes #tablaSolicitudes {
+    width: 100%;
+    min-width: 1250px;
+    margin-bottom: 0;
+    font-size: 12px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+    /* CELDAS */
+
+    #contenedorTablaSolicitudes #tablaSolicitudes th,
+    #contenedorTablaSolicitudes #tablaSolicitudes td {
+        padding: 7px 9px !important;
+        vertical-align: middle;
+    }
+
+    /* ENCABEZADO FIJO */
+
+    #contenedorTablaSolicitudes #tablaSolicitudes thead th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background-color: rgb(18, 54, 107) !important;
+        color: #fff;
+        text-align: center;
+        vertical-align: middle;
+        white-space: nowrap;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 12px 22px 12px 10px !important;
+        box-shadow: inset 0 -1px 0 #dee2e6;
+        user-select: none;
+    }
+
+    /* CUERPO DE TABLA */
+
+    #contenedorTablaSolicitudes #tablaSolicitudes tbody td {
+        vertical-align: middle;
+        white-space: nowrap;
+        color: #212529;
+    }
+
+    /* FILAS ALTERNADAS */
+
+    /* FILAS ALTERNADAS */
+
+    #contenedorTablaSolicitudes #tablaSolicitudes tbody tr:nth-child(odd) td {
+        background-color: #ffffff;
+    }
+
+    #contenedorTablaSolicitudes #tablaSolicitudes tbody tr:nth-child(even) td {
+        background-color: #F2F3F5;
+    }
+
+    /* EFECTO AL PASAR EL CURSOR */
+
+    #contenedorTablaSolicitudes #tablaSolicitudes tbody tr:hover td {
+        background-color: #fff8db !important;
+        transition: background-color 0.2s ease;
+    }
+
+/* =========================================================
+   BOTÓN VER SOLICITUD
+========================================================= */
+
+.btn-ver-solicitud {
+    background-color: #1761bd;
+    border: 1px solid #1761bd;
+    color: #ffffff;
+    border-radius: 7px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all .2s ease;
+}
+
+    .btn-ver-solicitud:hover {
+        background-color: #104b96;
+        border-color: #104b96;
+        color: #ffffff;
+        transform: translateY(-1px);
+        box-shadow: 0 3px 8px rgba(23, 97, 189, .18);
+    }
+
+/* =========================================================
+   CANTIDAD DE RESULTADOS
+========================================================= */
+
+#contenedorTablaSolicitudes .cantidad-resultados-administrados {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+#contenedorTablaSolicitudes #totalSolicitudes {
+    font-size: 11px;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .panel-solicitudes {
+        padding: 18px;
+    }
+
+    #contenedorTablaSolicitudes .card-body {
+        padding: 15px;
+    }
+
+    #btnBuscarSolicitudes,
+    #btnLimpiarBusquedaSolicitudes {
+        min-height: 38px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .panel-solicitudes {
+        padding: 15px;
+    }
+
+    .titulo-solicitudes {
+        font-size: 1.2rem;
+    }
+
+    .subtitulo-solicitudes {
+        font-size: 0.8rem;
+    }
+}
+
+
+
+
+
+
+/* =====================================================
+   VER SOLICITUDES - CONSTANCIA COMPACTA
+===================================================== */
+
+
+/* Contenedor exterior de la constancia */
+#constanciaDetalleSolicitud {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 10px;
+}
+
+    /* Documento */
+    #constanciaDetalleSolicitud .constancia-documento {
+        width: 100%;
+        max-width: 850px;
+        margin: 0 auto;
+        padding: 25px 35px;
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    /* Encabezado */
+    #constanciaDetalleSolicitud .constancia-encabezado {
+        min-height: 80px;
+        padding: 12px 110px;
+        margin-bottom: 15px !important;
+    }
+
+    #constanciaDetalleSolicitud .constancia-logo {
+        width: 65px;
+        height: 65px;
+    }
+
+    #constanciaDetalleSolicitud .constancia-titulo h5 {
+        font-size: 16px;
+    }
+
+    #constanciaDetalleSolicitud .constancia-titulo h6 {
+        font-size: 12px;
+    }
+
+    /* Número de solicitud */
+    #constanciaDetalleSolicitud .constancia-documento > .text-center:nth-child(2) {
+        padding: 10px;
+        margin-bottom: 15px !important;
+    }
+
+        #constanciaDetalleSolicitud .constancia-documento > .text-center:nth-child(2) h3 {
+            font-size: 22px;
+        }
+
+    /* Texto general */
+    #constanciaDetalleSolicitud .constancia-documento p {
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+
+    /* Títulos de secciones */
+    #constanciaDetalleSolicitud .constancia-documento h6.fw-bold.border-bottom {
+        font-size: 13px;
+        padding-bottom: 5px !important;
+        margin-bottom: 10px;
+    }
+
+    /* Bloques de datos */
+    #constanciaDetalleSolicitud .constancia-documento .row.mb-3 {
+        padding: 10px;
+        margin-bottom: 12px !important;
+    }
+
+        #constanciaDetalleSolicitud .constancia-documento strong,
+        #constanciaDetalleSolicitud .constancia-documento .row.mb-3 div div {
+            font-size: 11px;
+        }
+
+    /* Aviso importante */
+    #constanciaDetalleSolicitud .constancia-documento .alert {
+        font-size: 11px;
+        padding: 10px 12px;
+        margin-top: 12px !important;
+    }
+
+    /* Pie */
+    #constanciaDetalleSolicitud .constancia-documento > .text-center:last-child {
+        margin-top: 15px !important;
+        padding-top: 10px;
+    }
+
+@media (max-width: 768px) {
+    #constanciaDetalleSolicitud .constancia-documento {
+        padding: 15px;
+    }
+
+    #constanciaDetalleSolicitud .constancia-encabezado {
+        padding: 12px 80px;
+    }
+
+    #constanciaDetalleSolicitud .constancia-logo {
+        width: 55px;
+        height: 55px;
+    }
+}
+
+
+
+
+/* =====================================================
+   IMPRESIÓN DE CONSTANCIA - VER SOLICITUDES
+   FORMATO A4
+===================================================== */
+
+
+/* =====================================================
+   IMPRESIÓN DE CONSTANCIA - VER SOLICITUDES
+   FORMATO A4
+===================================================== */
+
+@media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 10mm;
+    }
+
+    /* OCULTAR TODO */
+    body * {
+        visibility: hidden !important;
+    }
+
+    /* MOSTRAR ÚNICAMENTE EL DETALLE */
+    #contenedorDetalleSolicitud,
+    #contenedorDetalleSolicitud * {
+        visibility: visible !important;
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    #contenedorDetalleSolicitud {
+        display: block !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: white !important;
+    }
+
+        /* OCULTAR BOTONES */
+        #contenedorDetalleSolicitud .no-imprimir {
+            display: none !important;
+            visibility: hidden !important;
+        }
+
+    /* CONTENEDOR DE CONSTANCIA */
+    #constanciaDetalleSolicitud {
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: white !important;
+    }
+
+        /* DOCUMENTO */
+        #constanciaDetalleSolicitud .constancia-documento {
+            display: block !important;
+            width: 100% !important;
+            max-width: none !important;
+            margin: 0 !important;
+            padding: 18px 22px !important;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 6px !important;
+            box-shadow: none !important;
+            font-family: Arial, sans-serif !important;
+            font-size: 11px !important;
+            line-height: 1.3 !important;
+            background: #f8fafc !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+    /* =================================================
+       ENCABEZADO
+    ================================================= */
+
+    #contenedorDetalleSolicitud #constanciaDetalleSolicitud
+    .constancia-documento .constancia-encabezado {
+        position: relative !important;
+        display: block !important;
+        width: calc(100% + 20px) !important;
+        min-height: 130px !important;
+        padding: 15px 120px !important;
+        margin-left: -10px !important;
+        margin-right: -10px !important;
+        margin-bottom: 12px !important;
+        text-align: center !important;
+        background: #ffffff !important;
+        color: #193b5c !important;
+        border: 1px solid #cbd5e1 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+        /* LOGO EN LA ESQUINA SUPERIOR IZQUIERDA */
+        #contenedorDetalleSolicitud #constanciaDetalleSolicitud
+        .constancia-documento .constancia-encabezado img.constancia-logo {
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: auto !important;
+            bottom: auto !important;
+            width: 110px !important;
+            height: 110px !important;
+            display: block !important;
+            object-fit: contain !important;
+            object-position: left top !important;
+            transform: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            z-index: 9999 !important;
+        }
+
+    /* TÍTULO CENTRADO */
+    #contenedorDetalleSolicitud #constanciaDetalleSolicitud
+    .constancia-documento .constancia-titulo {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 50px 0 0 0 !important;
+        text-align: center !important;
+        color: #193b5c !important;
+    }
+
+    #contenedorDetalleSolicitud #constanciaDetalleSolicitud
+    .constancia-documento .constancia-encabezado h5 {
+        color: #193b5c !important;
+        font-size: 15px !important;
+        margin: 0 0 3px 0 !important;
+    }
+
+    /* NÚMERO DE SOLICITUD */
+    #contenedorDetalleSolicitud #constanciaDetalleSolicitud
+    .constancia-documento .numero-solicitud-encabezado {
+        width: 100% !important;
+        text-align: center !important;
+        margin: 0 auto !important;
+        padding-top: 15px !important;
+    }
+
+        #contenedorDetalleSolicitud #constanciaDetalleSolicitud
+        .constancia-documento .numero-solicitud-encabezado p {
+            font-size: 9px !important;
+            font-weight: bold !important;
+            color: #365675 !important;
+            margin: 0 0 2px 0 !important;
+        }
+
+        #contenedorDetalleSolicitud #constanciaDetalleSolicitud
+        .constancia-documento .numero-solicitud-encabezado h3 {
+            font-size: 16px !important;
+            color: #193b5c !important;
+            margin: 0 !important;
+        }
+
+    /* =================================================
+       TEXTO GENERAL
+    ================================================= */
+
+    #constanciaDetalleSolicitud .constancia-documento p {
+        font-size: 10px !important;
+        margin-bottom: 6px !important;
+    }
+
+    /* TÍTULOS DE SECCIONES */
+    #constanciaDetalleSolicitud .constancia-documento h6.fw-bold.border-bottom {
+        font-size: 11px !important;
+        padding-bottom: 4px !important;
+        margin-top: 10px !important;
+        margin-bottom: 6px !important;
+    }
+
+    /* BLOQUES DE DATOS */
+    /* BLOQUES DE DATOS ALINEADOS CON EL ENCABEZADO */
+    #constanciaDetalleSolicitud .constancia-documento .row.mb-3 {
+        width: calc(100% + 20px) !important;
+        margin-left: -10px !important;
+        margin-right: -10px !important;
+        padding: 7px 10px !important;
+        margin-bottom: 7px !important;
+        background: #f0f4f8 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+        #constanciaDetalleSolicitud .constancia-documento .row.mb-3 > div {
+            margin-bottom: 4px !important;
+        }
+
+        #constanciaDetalleSolicitud .constancia-documento strong,
+        #constanciaDetalleSolicitud .constancia-documento .row.mb-3 div div {
+            font-size: 10px !important;
+        }
+
+    /* AVISO IMPORTANTE */
+    #constanciaDetalleSolicitud .constancia-documento .alert {
+        padding: 7px 10px !important;
+        margin-top: 8px !important;
+        margin-bottom: 8px !important;
+        font-size: 10px !important;
+        background: #e5eef7 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* PIE */
+    #constanciaDetalleSolicitud .constancia-documento > .text-center:last-child {
+        margin-top: 8px !important;
+        padding-top: 6px !important;
+    }
+
+    #constanciaDetalleSolicitud .constancia-documento small {
+        font-size: 9px !important;
+    }
+
+    #constanciaDetalleSolicitud .constancia-subgerencia {
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        text-align: center !important;
+        margin-bottom: 10px !important;
+        color: #333 !important;
+    }
+
+    /* TÍTULOS DE SECCIONES: COLOR AZUL Y SIN LÍNEA GRIS */
+    #constanciaDetalleSolicitud .constancia-documento h6.fw-bold.border-bottom {
+        color: #193b5c !important;
+        border-bottom: none !important;
+        position: relative !important;
+        padding-bottom: 6px !important;
+    }
+
+        /* LÍNEA AZUL DEBAJO DE CADA TÍTULO */
+        #constanciaDetalleSolicitud .constancia-documento h6.fw-bold.border-bottom::after {
+            content: "" !important;
+            display: block !important;
+            width: 100% !important;
+            height: 1px !important;
+            background-color: #193b5c !important;
+            margin-top: 5px !important;
+        }
+
+    /* BLOQUE IMPORTANTE ALINEADO CON EL ENCABEZADO */
+    #constanciaDetalleSolicitud .constancia-documento .alert {
+        width: calc(100% + 20px) !important;
+        margin-left: -10px !important;
+        margin-right: -10px !important;
+        padding: 7px 10px !important;
+        margin-top: 8px !important;
+        margin-bottom: 8px !important;
+        font-size: 10px !important;
+        background: #e5eef7 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+
+
+
+    /* =================================================
+       ADAPTAR MODAL BOOTSTRAP PARA IMPRESIÓN
+    ================================================= */
+
+    /* Eliminar fondo oscuro */
+    .modal-backdrop {
+        display: none !important;
+    }
+
+    /* MODAL PRINCIPAL */
+    #modalDetalleSolicitud {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: transparent !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+        /* CONTENEDOR DEL MODAL */
+        #modalDetalleSolicitud .modal-dialog {
+            display: block !important;
+            position: static !important;
+            width: 100% !important;
+            max-width: none !important;
+            height: auto !important;
+            max-height: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            transform: none !important;
+        }
+
+        /* CONTENIDO DEL MODAL */
+        #modalDetalleSolicitud .modal-content {
+            display: block !important;
+            position: static !important;
+            width: 100% !important;
+            height: auto !important;
+            border: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            overflow: visible !important;
+            background: transparent !important;
+        }
+
+        /* CUERPO DEL MODAL */
+        #modalDetalleSolicitud .modal-body {
+            display: block !important;
+            position: static !important;
+            width: 100% !important;
+            height: auto !important;
+            max-height: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            overflow: visible !important;
+        }
+
+        /* EVITAR TRANSFORMACIONES Y DESPLAZAMIENTOS */
+        #modalDetalleSolicitud *,
+        #modalDetalleSolicitud *::before,
+        #modalDetalleSolicitud *::after {
+            transform: none !important;
+            animation: none !important;
+            transition: none !important;
+        }
+
+        /* OCULTAR ENCABEZADO DEL MODAL */
+        #modalDetalleSolicitud .modal-header {
+            display: none !important;
+        }
+
+
+    /* OCULTAR EL RESTO DE LA PÁGINA AL IMPRIMIR */
+    body > *:not(#modalDetalleSolicitud) {
+        display: none !important;
+    }
+
+    #constanciaDetalleSolicitud .constancia-info-impresion {
+        position: absolute !important;
+        top: 8px !important;
+        right: 10px !important;
+        text-align: right !important;
+        font-size: 9px !important;
+        line-height: 1.5 !important;
+        color: #193b5c !important;
+    }
+
+
+}
+
+
+
+
+
+
+/* =====================================================
+   VISTA DEL MODAL - MISMO FORMATO QUE IMPRESIÓN
+===================================================== */
+
+/* DOCUMENTO */
+#constanciaDetalleSolicitud .constancia-documento {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 18px 22px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    box-shadow: none;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    line-height: 1.3;
+    background: #f8fafc;
+}
+
+    /* ENCABEZADO */
+    #constanciaDetalleSolicitud .constancia-documento .constancia-encabezado {
+        position: relative;
+        display: block;
+        width: calc(100% + 20px);
+        min-height: 130px;
+        padding: 15px 120px;
+        margin-left: -10px;
+        margin-right: -10px;
+        margin-bottom: 12px !important;
+        text-align: center;
+        background: #ffffff;
+        color: #193b5c;
+        border: 1px solid #cbd5e1;
+    }
+
+        /* LOGO */
+        #constanciaDetalleSolicitud .constancia-documento
+        .constancia-encabezado img.constancia-logo {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: auto;
+            bottom: auto;
+            width: 110px;
+            height: 110px;
+            display: block;
+            object-fit: contain;
+            object-position: left top;
+            transform: none;
+            margin: 0;
+            padding: 0;
+            z-index: 9999;
+        }
+
+    /* TÍTULO CENTRADO */
+    #constanciaDetalleSolicitud .constancia-documento .constancia-titulo {
+        display: block;
+        width: 100%;
+        margin: 0;
+        padding: 50px 0 0 0;
+        text-align: center;
+        color: #193b5c;
+    }
+
+    #constanciaDetalleSolicitud .constancia-documento .constancia-encabezado h5 {
+        color: #193b5c;
+        font-size: 15px;
+        margin: 0 0 3px 0 !important;
+    }
+
+    /* NÚMERO DE SOLICITUD */
+    #constanciaDetalleSolicitud .constancia-documento .numero-solicitud-encabezado {
+        width: 100%;
+        text-align: center;
+        margin: 0 auto;
+        padding-top: 15px;
+    }
+
+        #constanciaDetalleSolicitud .constancia-documento
+        .numero-solicitud-encabezado p {
+            font-size: 9px;
+            font-weight: bold;
+            color: #365675;
+            margin: 0 0 2px 0 !important;
+        }
+
+        #constanciaDetalleSolicitud .constancia-documento
+        .numero-solicitud-encabezado h3 {
+            font-size: 16px;
+            color: #193b5c;
+            margin: 0 !important;
+        }
+
+    /* TEXTO GENERAL */
+    #constanciaDetalleSolicitud .constancia-documento p {
+        font-size: 10px;
+        margin-bottom: 6px;
+    }
+
+    /* TÍTULOS DE SECCIONES */
+    #constanciaDetalleSolicitud
+    .constancia-documento h6.fw-bold.border-bottom {
+        font-size: 11px;
+        color: #193b5c;
+        border-bottom: none !important;
+        position: relative;
+        padding-bottom: 6px !important;
+        margin-top: 10px !important;
+        margin-bottom: 6px !important;
+    }
+
+        /* LÍNEA AZUL */
+        #constanciaDetalleSolicitud
+        .constancia-documento h6.fw-bold.border-bottom::after {
+            content: "";
+            display: block;
+            width: 100%;
+            height: 1px;
+            background-color: #193b5c;
+            margin-top: 5px;
+        }
+
+    /* BLOQUES DE DATOS */
+    #constanciaDetalleSolicitud .constancia-documento .row.mb-3 {
+        width: calc(100% + 20px);
+        margin-left: -10px;
+        margin-right: -10px;
+        padding: 7px 10px;
+        margin-bottom: 7px !important;
+        background: #f0f4f8;
+    }
+
+        #constanciaDetalleSolicitud
+        .constancia-documento .row.mb-3 > div {
+            margin-bottom: 4px !important;
+        }
+
+        #constanciaDetalleSolicitud .constancia-documento strong,
+        #constanciaDetalleSolicitud .constancia-documento .row.mb-3 div div {
+            font-size: 10px;
+        }
+
+    /* AVISO IMPORTANTE */
+    #constanciaDetalleSolicitud .constancia-documento .alert {
+        width: calc(100% + 20px);
+        margin-left: -10px;
+        margin-right: -10px;
+        padding: 7px 10px;
+        margin-top: 8px !important;
+        margin-bottom: 8px !important;
+        font-size: 10px;
+        background: #e5eef7;
+    }
+
+    /* PIE */
+    #constanciaDetalleSolicitud
+    .constancia-documento > .text-center:last-child {
+        margin-top: 8px !important;
+        padding-top: 6px !important;
+    }
+
+    #constanciaDetalleSolicitud .constancia-documento small {
+        font-size: 9px;
+    }
+
+/* SUBGERENCIA */
+#constanciaDetalleSolicitud .constancia-subgerencia {
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+
+/* =====================================================
+   VISTA PREVIA DE CONSTANCIA - TAMAÑO A4
+===================================================== */
+
+/* MODAL MÁS ESTRECHO */
+#modalDetalleSolicitud .modal-dialog {
+    max-width: 760px;
+    width: calc(100% - 30px);
+}
+
+#modalDetalleSolicitud .modal-body {
+    background: #ffffff;
+    padding: 25px;
+}
+
+/* CENTRAR LA HOJA */
+#contenedorDetalleSolicitud {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+/* HOJA A4 DE VISTA PREVIA */
+#constanciaDetalleSolicitud {
+    width: 100%;
+    max-width: 794px;
+    margin: 0 auto;
+}
+
+/* BOTÓN DE IMPRESIÓN */
+#contenedorDetalleSolicitud > .no-imprimir {
+    margin-top: 20px;
+}
+
+
+
+/* BOTÓN EXPORTAR */
+.btn-exportar {
+    background-color: #1de9b6;
+    border: 1px solid #1de9b6;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 9px 24px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+    .btn-exportar:hover {
+        background-color: #34b85a;
+        border-color: #34b85a;
+        color: #ffffff;
+    }
+
+    .btn-exportar:focus {
+        box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+    }
+
+/* REDUCIR ALTURA DEL MODAL */
+#modalDetalleSolicitud .modal-dialog {
+    max-height: 85vh;
+}
+
+#modalDetalleSolicitud .modal-content {
+    max-height: 85vh;
+}
+
+#modalDetalleSolicitud .modal-body {
+    overflow-y: auto;
+}
+
+
+
+
+/* INFORMACIÓN DE IMPRESIÓN EN EL ENCABEZADO */
+.constancia-info-impresion {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    text-align: right;
+    font-size: 9px;
+    line-height: 1.5;
+    color: #193b5c;
+}
+
+
+
+
+
+
+/* =========================================
+   BOTONES DE ACCIONES - ESTILO MINIMALISTA
+========================================= */
+
+.btn-accion-solicitud {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all .2s ease;
+    box-shadow: none;
+}
+
+    .btn-accion-solicitud i {
+        font-size: 14px;
+    }
+
+    .btn-accion-solicitud:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+    }
+
+    .btn-accion-solicitud:active {
+        transform: scale(.95);
+    }
+
+/* VER SOLICITUD - AZUL */
+.btn-accion-ver {
+    background: #E8EFF8;
+    color: #456C9B;
+    border: 1px solid #B8CBE2;
+}
+
+    .btn-accion-ver:hover {
+        background: #D8E5F4;
+        color: #345B89;
+        border-color: #91AED0;
+    }
+
+/* ATENDER - WORD AZUL */
+.btn-accion-atender {
+    background: #E3EFFB !important;
+    color: #4A90D9 !important;
+    border: 1px solid #A9CBEF !important;
+}
+
+    .btn-accion-atender i {
+        color: #4A90D9 !important;
+        font-size: 14px;
+    }
+
+    .btn-accion-atender:hover {
+        background: #D2E5F8 !important;
+        color: #357ABD !important;
+        border-color: #83B2E3 !important;
+    }
+
+        .btn-accion-atender:hover i {
+            color: #357ABD !important;
+        }
+
+/* MODIFICAR - VIOLETA */
+.btn-accion-modificar {
+    background: #F0ECF8;
+    color: #7964A5;
+    border: 1px solid #CEC1E3;
+}
+
+    .btn-accion-modificar:hover {
+        background: #E4DDF2;
+        color: #66518F;
+        border-color: #B5A3D3;
+    }
+
+/* SUBIR RESOLUCIÓN - VERDE */
+.btn-accion-subir {
+    background: #E4F3E9;
+    color: #348354;
+    border: 1px solid #A5D2B3;
+}
+
+    .btn-accion-subir:hover {
+        background: #D2EBDD;
+        color: #286B43;
+        border-color: #7FBE94;
+    }
+
+/* VER RESOLUCIÓN PDF - ROJO */
+.btn-accion-resolucion,
+.btn-accion-resolucion i {
+    background-color: #FCE8E8 !important;
+    color: #D9534F !important;
+}
+
+.btn-accion-resolucion {
+    border: 1px solid #EFB8B6 !important;
+}
+
+    .btn-accion-resolucion:hover,
+    .btn-accion-resolucion:hover i {
+        background-color: #F8D5D5 !important;
+        color: #C03935 !important;
+    }
+
+    .btn-accion-resolucion:hover {
+        border-color: #E49A97 !important;
+    }
+
+/* RESOLUCIÓN ANULADA - GRIS */
+.btn-accion-anulada {
+    background: #F1F2F3;
+    color: #92979D;
+    border: 1px solid #D5D8DC;
+    cursor: not-allowed;
+    opacity: .75;
+}
+
+/* CONTENEDOR DE BOTONES */
+.contenedor-acciones-solicitud {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+/* BOTÓN ANULAR - ROJO */
+.btn-accion-anular {
+    color: #dc3545;
+    border: 1px solid #dc3545;
+    background-color: #fff;
+}
+
+    .btn-accion-anular:hover {
+        color: #fff;
+        background-color: #dc3545;
+        border-color: #dc3545;
+    }
+
+    .btn-accion-anular:focus {
+        box-shadow: 0 0 0 0.15rem rgba(220, 53, 69, 0.25);
+    }
+
+
+
+
+
+
+
+
+/* =========================================
+   MODAL MODIFICAR RESOLUCIÓN
+   ESTILO MINIMALISTA Y MODERNO
+========================================= */
+
+/* Contenedor principal */
+.swal2-popup.swal-resolucion-moderna {
+    border-radius: 16px !important;
+    padding: 26px !important;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .10) !important;
+}
+
+/* Título */
+.swal-resolucion-moderna .swal2-title {
+    color: #263445;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+
+/* Contenido */
+.swal-resolucion-moderna .swal2-html-container {
+    margin: 16px 0 8px !important;
+    color: #526174;
+    font-size: 13px;
+}
+
+/* Etiquetas */
+.swal-resolucion-moderna .form-label {
+    display: block;
+    margin-bottom: 6px;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .45px;
+}
+
+/* Campos */
+.swal-resolucion-moderna .form-control,
+.swal-resolucion-moderna .form-select {
+    min-height: 42px;
+    border: 1px solid #DCE3EB;
+    border-radius: 9px;
+    background-color: #FAFBFC;
+    color: #334155;
+    font-size: 13px;
+    box-shadow: none;
+    transition: all .2s ease;
+}
+
+/* Enfoque */
+.swal-resolucion-moderna .form-control:focus,
+.swal-resolucion-moderna .form-select:focus {
+    border-color: #8BB7E8;
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, .10);
+}
+
+/* Área de texto */
+.swal-resolucion-moderna textarea.form-control {
+    min-height: 85px;
+    resize: vertical;
+}
+
+/* Aviso informativo */
+.swal-resolucion-moderna .alert-info {
+    border: 1px solid #D9E8F7;
+    border-radius: 9px;
+    background-color: #F3F8FD;
+    color: #52718F;
+    font-size: 12px;
+}
+
+/* Texto de ayuda */
+.swal-resolucion-moderna .text-muted {
+    display: block;
+    margin-top: 6px;
+    color: #94A3B8 !important;
+    font-size: 11px;
+}
+
+/* Botones */
+.swal-resolucion-moderna .swal2-actions {
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.swal-resolucion-moderna .swal2-styled {
+    min-height: 39px;
+    padding: 0 17px !important;
+    border-radius: 9px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: .25px;
+    box-shadow: none !important;
+    transition: all .2s ease;
+}
+
+.swal-resolucion-moderna .swal2-styled:hover {
+    transform: translateY(-1px);
+    filter: brightness(.96);
+}
+
+/* Botón cancelar */
+.swal-resolucion-moderna .swal2-cancel {
+    background-color: #F1F3F5 !important;
+    color: #64748B !important;
+}
+
+.swal-resolucion-moderna .campo-obligatorio::after {
+    content: " *";
+    color: #E53935;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+
+
+
+/* =========================================
+   AVISO DE RESOLUCIÓN REGISTRADA
+========================================= */
+
+.swal-resolucion-moderna .aviso-resolucion {
+    padding: 13px 15px !important;
+    margin-bottom: 18px;
+    background: #EAF3FF !important;
+    border: 1px solid #B8D4F5 !important;
+    border-left: 4px solid #2878C7 !important;
+    border-radius: 9px !important;
+    color: #24558A !important;
+    text-align: left;
+}
+
+    .swal-resolucion-moderna .aviso-resolucion i {
+        color: #2878C7;
+        font-size: 19px;
+        margin-top: 1px;
+    }
+
+    .swal-resolucion-moderna .aviso-resolucion strong {
+        display: block;
+        margin-bottom: 4px;
+        color: #1D5F9E;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: .4px;
+    }
+
+    .swal-resolucion-moderna .aviso-resolucion p {
+        color: #42698F;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+
+
+
+/* BOTONES DEL MODAL */
+.swal-resolucion-moderna .swal2-styled {
+    min-height: 40px;
+    padding: 0 16px !important;
+    border: 1px solid transparent !important;
+    border-radius: 9px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+    transition: all .2s ease;
+}
+
+    .swal-resolucion-moderna .swal2-styled i {
+        margin-right: 6px;
+        font-size: 14px;
+    }
+
+/* GUARDAR Y GENERAR WORD - VERDE */
+.swal-resolucion-moderna .swal2-confirm {
+    background: #E7F4EB !important;
+    color: #27834B !important;
+    border: 1px solid #B5DCC1 !important;
+}
+
+/* DESCARGAR WORD - AZUL */
+.swal-resolucion-moderna .swal2-deny {
+    background: #E8F1FC !important;
+    color: #2878C7 !important;
+    border: 1px solid #B8D2F0 !important;
+}
+
+/* CANCELAR */
+.swal-resolucion-moderna .swal2-cancel {
+    background: #F1F3F5 !important;
+    color: #64748B !important;
+    border-color: #D8DEE5 !important;
+}
+
+/* EFECTO HOVER */
+.swal-resolucion-moderna .swal2-styled:hover {
+    filter: brightness(.95);
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   TIPO DE RESOLUCIÓN - COLORES DINÁMICOS
+========================================= */
+
+.select-tipo-resolucion {
+    transition: all .2s ease;
+    font-weight: 600;
+}
+
+    /* PROCEDENTE - VERDE */
+    .select-tipo-resolucion.select-procedente {
+        background-color: #E7F4EB !important;
+        border: 1px solid #A5D2B3 !important;
+        color: #27834B !important;
+        font-weight: 700;
+    }
+
+        .select-tipo-resolucion.select-procedente:focus {
+            border-color: #348354 !important;
+            box-shadow: 0 0 0 3px rgba(52, 131, 84, .12) !important;
+        }
+
+    /* IMPROCEDENTE - ROJO */
+    .select-tipo-resolucion.select-improcedente {
+        background-color: #FCE8E8 !important;
+        border: 1px solid #E9A5A5 !important;
+        color: #C03935 !important;
+        font-weight: 700;
+    }
+
+        .select-tipo-resolucion.select-improcedente:focus {
+            border-color: #D9534F !important;
+            box-shadow: 0 0 0 3px rgba(217, 83, 79, .12) !important;
+        }
+
+
+
+
+
+/* =========================================
+   CAMPO PARA ADJUNTAR PDF
+========================================= */
+
+.swal-resolucion-moderna input[type="file"].form-control {
+    height: 42px;
+    padding: 0 !important;
+    overflow: hidden;
+}
+
+/* Botón interno SELECCIONAR ARCHIVO */
+.swal-resolucion-moderna input[type="file"]::file-selector-button {
+    height: 40px;
+    margin: 0 12px 0 0 !important;
+    padding: 0 14px;
+    border: none;
+    border-right: 1px solid #DCE3EB;
+    background-color: #F1F3F5;
+    color: #475569;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color .2s ease;
+}
+
+    /* Efecto hover */
+    .swal-resolucion-moderna input[type="file"]::file-selector-button:hover {
+        background-color: #E2E8F0;
+    }
+
+
+
+
+/* BOTÓN ANULAR - ROJO */
+.btn-accion-anular {
+    color: #dc3545;
+    border: 1px solid #dc3545;
+    background-color: #fff;
+}
+
+    .btn-accion-anular:hover {
+        color: #fff;
+        background-color: #dc3545;
+        border-color: #dc3545;
+    }
+
+    .btn-accion-anular:focus {
+        box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+    }
+
+
+
+
+
+
+/* =========================================
+   AVISO DE ANULACIÓN
+========================================= */
+
+.swal-resolucion-moderna .aviso-anulacion {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    background: #FCEEEE;
+    border: 1px solid #F1C2C2;
+    border-left: 4px solid #DC3545;
+    border-radius: 9px;
+    text-align: left;
+}
+
+    .swal-resolucion-moderna .aviso-anulacion i {
+        color: #DC3545;
+        font-size: 21px;
+        margin-top: 1px;
+    }
+
+    .swal-resolucion-moderna .aviso-anulacion strong {
+        display: block;
+        margin-bottom: 5px;
+        color: #C03935;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: .4px;
+    }
+
+    .swal-resolucion-moderna .aviso-anulacion p {
+        margin: 0;
+        color: #8F4545;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+/* =========================================
+   BOTÓN CONFIRMAR ANULACIÓN - ROJO
+========================================= */
+
+.swal-resolucion-moderna .btn-swal-anular {
+    min-height: 40px;
+    padding: 0 16px;
+    background: #FCE8E8 !important;
+    color: #C03935 !important;
+    border: 1px solid #E9B5B5 !important;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+    transition: all .2s ease;
+}
+
+    .swal-resolucion-moderna .btn-swal-anular:hover {
+        background: #DC3545 !important;
+        color: #FFFFFF !important;
+        transform: translateY(-2px);
+    }
+
+/* BOTÓN CANCELAR */
+.swal-resolucion-moderna .btn-swal-cancelar {
+    min-height: 40px;
+    padding: 0 16px;
+    background: #F1F3F5 !important;
+    color: #64748B !important;
+    border: 1px solid #D8DEE5 !important;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+    transition: all .2s ease;
+}
+
+    .swal-resolucion-moderna .btn-swal-cancelar:hover {
+        background: #E2E8F0 !important;
+        transform: translateY(-2px);
+    }
+
+
+
+/* =====================================================
+   BOTONES MINIMALISTAS DE EXPORTACIÓN
+===================================================== */
+
+button.btn-exportar-icono {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    font-size: 19px !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05) !important;
+    transition: all 0.2s ease !important;
+}
+
+/* EXCEL */
+
+/* EXCEL */
+
+button.btn-exportar-excel {
+    background: #198754 !important;
+    color: #ffffff !important;
+    border-color: #198754 !important;
+}
+
+    button.btn-exportar-excel:hover {
+        background: #157347 !important;
+        color: #ffffff !important;
+        border-color: #157347 !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(25, 135, 84, 0.20) !important;
+    }
+
+/* PDF */
+
+button.btn-exportar-pdf {
+    background: #dc3545 !important;
+    color: #ffffff !important;
+    border-color: #dc3545 !important;
+}
+
+    button.btn-exportar-pdf:hover {
+        background: #bb2d3b !important;
+        color: #ffffff !important;
+        border-color: #bb2d3b !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(220, 53, 69, 0.20) !important;
+    }
+
+/* PRESIÓN */
+
+button.btn-exportar-icono:active {
+    transform: scale(0.94);
+}
+
+/* FOCO */
+
+button.btn-exportar-icono:focus-visible {
+    outline: 3px solid rgba(13, 110, 253, 0.25);
+    outline-offset: 2px;
+}

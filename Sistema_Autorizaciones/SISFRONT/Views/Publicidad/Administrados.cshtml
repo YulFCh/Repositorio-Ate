@@ -1,0 +1,886 @@
+﻿@{
+    Layout = "~/Views/Shared/_PublicidadLayout.cshtml";
+}
+
+<link rel="stylesheet"
+      href="~/css/Publicidad/Publicidad.css"
+      asp-append-version="true" />
+
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<!-- CONTENEDOR PRINCIPAL DE ADMINISTRADOS -->
+
+<div class="container-fluid py-4">
+
+    <div class="panel-administrados">
+
+        <!-- ENCABEZADO -->
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+            <div>
+                <h4 class="titulo-administrados mb-1">
+                    <i class="bi bi-people-fill me-2"></i>
+                    Administrados
+                </h4>
+
+                <p class="subtitulo-administrados mb-0">
+                    Gestión y registro de personas naturales y jurídicas
+                </p>
+            </div>
+
+            <button type="button"
+                    class="btn btn-primary btn-nuevo-persona"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalRegistrarPersona">
+
+                <i class="bi bi-person-plus-fill me-2"></i>
+                Registrar persona
+
+            </button>
+
+        </div>
+
+        <!-- CONTENEDOR DONDE SE MOSTRARÁ LA TABLA -->
+
+        <div id="contenedorTablaRegistros" class="mt-4">
+
+
+            <!-- PANEL DE BÚSQUEDA -->
+
+            <div class="card shadow-sm border-0 mb-3">
+                <div class="card-body">
+
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-search me-2 text-primary"></i>
+                        <h6 class="fw-bold mb-0">Buscar administrados</h6>
+                    </div>
+
+
+
+                    <div class="row g-3 align-items-end">
+
+                        <!-- DNI -->
+                        <div class="col-md-2">
+                            <label for="buscarDni" class="form-label">DNI</label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="buscarDni"
+                                   maxlength="15"
+                                   placeholder="DNI">
+                        </div>
+
+                        <!-- RUC -->
+                        <div class="col-md-2">
+                            <label for="buscarRuc" class="form-label">RUC</label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="buscarRuc"
+                                   maxlength="13"
+                                   placeholder="RUC">
+                        </div>
+
+                        <!-- NOMBRE PERSONA -->
+                        <div class="col">
+                            <label for="buscarNombrePersona" class="form-label">
+                                Nombre de persona
+                            </label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="buscarNombrePersona"
+                                   placeholder="Ingrese nombre">
+                        </div>
+
+                        <!-- NOMBRE EMPRESA -->
+                        <div class="col">
+                            <label for="buscarNombreEmpresa" class="form-label">
+                                Nombre de empresa
+                            </label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="buscarNombreEmpresa"
+                                   placeholder="Ingrese empresa">
+                        </div>
+
+                        <!-- BOTONES -->
+                        <div class="col-auto">
+                            <div class="d-flex gap-2 flex-nowrap">
+
+                                <button type="button"
+                                        class="btn btn-primary"
+                                        id="btnBuscarRegistros">
+                                    <i class="bi bi-search me-1"></i> Buscar
+                                </button>
+
+                                <button type="button"
+                                        class="btn btn-outline-secondary"
+                                        id="btnLimpiarBusqueda"
+                                        title="Limpiar búsqueda">
+                                    <i class="bi bi-eraser"></i>
+                                </button>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+            </div>
+
+            <!-- FIN PANEL DE BÚSQUEDA -->
+
+            <!-- TABLA -->
+
+            <div class="tabla-administrados-wrapper">
+
+                <div class="contenedor-tabla-scroll-administrados">
+
+                    <table class="table table-bordered table-sm"
+                           id="tablaRegistros">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>N.º</th>
+                                <th>Nombre / Razón social</th>
+                                <th>Tip. docum.</th>
+                                <th>N.º docum.</th>
+                                <th>Tip. persona</th>
+                                <th>RUC</th>
+                                <th>Denominación de empresa</th>                               
+                                <th>Correo</th>
+                                <th>Teléfono</th>
+                                <th>Dirección</th>
+                                <th>Partida electrónica</th>
+                                <th>Asiento SUNARP</th>
+                                <th>Operador</th>
+                                <th>Fecha de registro</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tbodyRegistros">
+                            <tr>
+                                <td colspan="14" class="text-center">
+                                    Cargando registros...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- CANTIDAD DE REGISTROS -->
+
+            <div class="cantidad-resultados-administrados">
+                <span id="totalRegistros" class="badge bg-secondary">
+                    Total registros: 0
+                </span>
+            </div>
+
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MODAL REGISTRAR PERSONA -->
+
+<div class="modal fade"
+     id="modalRegistrarPersona"
+     tabindex="-1"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+
+        <div class="modal-content modal-persona-content">
+
+            <!-- HEADER -->
+
+            <div class="modal-header modal-persona-header">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <div class="modal-icon">
+                        <i class="bi bi-person-vcard-fill"></i>
+                    </div>
+
+                    <div>
+                        <h5 class="modal-title fw-bold mb-1">
+                            Registrar solicitante
+                        </h5>
+                    </div>
+
+                </div>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+            <form id="formRegistrarPersona">
+
+                @Html.AntiForgeryToken()
+
+                <div class="modal-body modal-persona-body">
+
+                    <!-- DATOS GENERALES -->
+
+                    <div class="form-section">
+
+                        <div class="section-heading">
+
+                            <div class="section-icon">
+                                <i class="bi bi-card-list"></i>
+                            </div>
+
+                            <div>
+                                <h6>Datos generales</h6>
+                                <small>Seleccione el tipo de persona</small>
+                            </div>
+
+                        </div>
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Tipo de persona <span class="required">*</span>
+                                </label>
+
+                                <select class="form-select"
+                                        id="tipo_persona"
+                                        name="tipo_persona"
+                                        required>
+
+                                    <option value="">Seleccione</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-6"
+                                 id="contenedorTipoDocumento"
+                                 hidden>
+
+                                <label class="form-label">
+                                    Tipo de documento <span class="required">*</span>
+                                </label>
+
+                                <select class="form-select"
+                                        id="tipo_doc"
+                                        name="tipo_doc">
+
+                                    <option value="">Seleccione</option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PERSONA NATURAL -->
+
+                    <div id="datosPersonaNatural" hidden>
+
+                        <div class="form-section">
+
+                            <div class="section-heading">
+
+                                <div class="section-icon">
+                                    <i class="bi bi-person-fill"></i>
+                                </div>
+
+                                <div>
+                                    <h6>Persona natural</h6>
+                                    <small>Información personal y consulta RENIEC</small>
+                                </div>
+
+                            </div>
+
+
+                            <div class="row g-3" id="contenedorDatosNaturales">
+
+                                <!-- DOCUMENTO -->
+                                <div class="col-md-8" id="colNumeroDocumento">
+
+                                    <label class="form-label" id="labelNumeroDocumento">
+                                        DNI <span class="required">*</span>
+                                    </label>
+
+                                    <div class="input-group">
+
+                                        <input type="text"
+                                               class="form-control"
+                                               id="nrodni"
+                                               name="nrodni"
+                                               maxlength="15"
+                                               autocomplete="off"
+                                               autocorrect="off"
+                                               spellcheck="false"
+                                               placeholder="Ingrese número de documento">
+
+                                        <button type="button"
+                                                class="btn btn-primary btn-consulta"
+                                                id="btnConsultarDni">
+
+                                            <i class="bi bi-search me-1"></i>
+                                            Consultar
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- RESTRICCIÓN RENIEC -->
+                                <div class="col-md-4" id="colRestriccion">
+
+                                    <label class="form-label">
+                                        Restricción
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           id="restriccion"
+                                           readonly
+                                           placeholder="Información RENIEC">
+
+                                </div>
+
+                                <!-- APELLIDO PATERNO -->
+                                <div class="col-md-4" id="colApellidoPaterno">
+
+                                    <label class="form-label">
+                                        Apellido paterno <span class="required">*</span>
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           id="apellido_pat"
+                                           maxlength="100"
+                                           placeholder="Apellido paterno"
+                                           readonly>
+
+                                </div>
+
+                                <!-- APELLIDO MATERNO -->
+                                <div class="col-md-4" id="colApellidoMaterno">
+
+                                    <label class="form-label">
+                                        Apellido materno <span class="required">*</span>
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           id="apellido_mat"
+                                           maxlength="100"
+                                           placeholder="Apellido materno"
+                                           readonly>
+
+                                </div>
+
+                                <!-- NOMBRES -->
+                                <div class="col-md-4" id="colNombres">
+
+                                    <label class="form-label">
+                                        Nombres <span class="required">*</span>
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           id="nombres"
+                                           maxlength="100"
+                                           placeholder="Nombres completos"
+                                           readonly>
+
+                                </div>
+
+                                <!-- RUC PERSONA NATURAL -->
+                                <div class="col-md-4" id="colRucPersonaNatural">
+
+                                    <label class="form-label">
+                                        RUC
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           id="rucPersonaNatural"
+                                           name="rucPersonaNatural"
+                                           maxlength="11"
+                                           inputmode="numeric"
+                                           autocomplete="off"
+                                           placeholder="Ingrese número de RUC">
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PERSONA JURÍDICA -->
+
+                    <div id="datosPersonaJuridica" hidden>
+
+                        <div class="form-section">
+
+                            <div class="section-heading">
+
+                                <div class="section-icon">
+                                    <i class="bi bi-building"></i>
+                                </div>
+
+                                <div>
+                                    <h6>Persona jurídica</h6>
+                                    <small>Información empresarial y consulta SUNAT</small>
+                                </div>
+
+                            </div>
+
+                            <div class="row g-3">
+
+                                <div class="col-md-8">
+
+                                    <label class="form-label">
+                                        RUC <span class="required">*</span>
+                                    </label>
+
+                                    <div class="input-group">
+
+                                        <input type="text"
+                                               class="form-control"
+                                               id="nroruc"
+                                               maxlength="11"
+                                               inputmode="numeric"
+                                               autocomplete="off"
+                                               autocorrect="off"
+                                               spellcheck="false"
+                                               placeholder="Ingrese RUC">
+
+                                        <button type="button"
+                                                class="btn btn-primary btn-consulta"
+                                                id="btnConsultarRuc">
+
+                                            <i class="bi bi-search me-1"></i>
+                                            Consultar
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-4">
+
+                                    <label class="form-label">
+                                        Estado activo
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           id="esActivo"
+                                           readonly
+                                           placeholder="Estado SUNAT">
+
+                                </div>
+
+                                <div class="col-md-12">
+
+                                    <label class="form-label">
+                                        Denominación o razón social <span class="required">*</span>
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           id="empresa_denominacion"
+                                           maxlength="200"
+                                           placeholder="Nombre o razón social">
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <label class="form-label">
+                                        Partida electrónica <span class="required">*</span>
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           id="nropartida_e"
+                                           maxlength="100"
+                                           placeholder="Número de partida">
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <label class="form-label">
+                                        Asiento SUNARP <span class="required">*</span>
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           id="nroAsiento_sunarp"
+                                           maxlength="100"
+                                           placeholder="Número de asiento">
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- REPRESENTANTE LEGAL -->
+
+                            <div class="representante-section">
+
+                                <div class="section-heading">
+
+                                    <div class="section-icon">
+                                        <i class="bi bi-person-badge-fill"></i>
+                                    </div>
+
+                                    <div>
+                                        <h6>Representante legal</h6>
+                                        <small>Seleccione al representante de la empresa</small>
+                                    </div>
+
+                                </div>
+
+                                <div class="row g-3">
+
+                                    <!-- REPRESENTANTE LEGAL -->
+                                    <div class="col-md-8">
+
+                                        <label class="form-label">
+                                            Representante legal <span class="required">*</span>
+                                        </label>
+
+                                        <select class="form-select"
+                                                id="representanteLegalSelect">
+
+                                            <option value="">
+                                                Seleccione un representante legal
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                    <!-- TIPO DE DOCUMENTO -->
+                                    <div class="col-md-4">
+
+                                        <label class="form-label">
+                                            Tipo de documento
+                                        </label>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               id="desc_docide"
+                                               readonly
+                                               placeholder="Tipo de documento">
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- DATOS PERSONALES DEL REPRESENTANTE LEGAL -->
+
+                            <div id="datosPersonalesRepresentante"
+                                 class="representante-section mt-4"
+                                 hidden>
+
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+
+                                    <!-- TÍTULO -->
+                                    <div class="section-heading mb-0">
+
+                                        <div class="section-icon">
+                                            <i class="bi bi-person-vcard-fill"></i>
+                                        </div>
+
+                                        <div>
+                                            <h6>Datos personales del representante legal</h6>
+                                            <small id="subtituloDatosRepresentante">
+                                                Información obtenida mediante RENIEC
+                                            </small>
+                                        </div>
+
+                                    </div>
+
+                                    <!-- RESTRICCIÓN RENIEC -->
+                                    <div id="contenedorRestriccionRepresentante"
+                                         class="d-flex align-items-center gap-2">
+
+                                        <span class="form-label mb-0 text-nowrap">
+                                            Restricción:
+                                        </span>
+
+                                        <span id="restriccionRepresentante"
+                                              class="badge rounded-pill bg-success px-3 py-2">
+                                            Sin información
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="row g-3">
+
+                                    <!-- NÚMERO DE DOCUMENTO -->
+                                    <div class="col-md-4">
+
+                                        <label class="form-label" id="labelDocumentoRepresentante">
+                                            DNI
+                                        </label>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               id="dniRepresentante"
+                                               readonly
+                                               placeholder="Documento del representante">
+
+                                    </div>
+
+                                    <!-- APELLIDO PATERNO -->
+                                    <div class="col-md-4">
+
+                                        <label class="form-label" for="apellidoPatRepresentante">
+                                            Apellido paterno *
+                                        </label>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               id="apellidoPatRepresentante"
+                                               readonly
+                                               required
+                                               placeholder="Apellido paterno">
+
+                                    </div>
+
+                                    <!-- APELLIDO MATERNO -->
+                                    <div class="col-md-4">
+
+                                        <label class="form-label" for="apellidoMatRepresentante">
+                                            Apellido materno *
+                                        </label>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               id="apellidoMatRepresentante"
+                                               readonly
+                                               required
+                                               placeholder="Apellido materno">
+
+                                    </div>
+
+                                    <!-- NOMBRES -->
+                                    <div class="col-md-12">
+
+                                        <label class="form-label" for="nombresRepresentante">
+                                            Nombres *
+                                        </label>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               id="nombresRepresentante"
+                                               readonly
+                                               required
+                                               placeholder="Nombres completos">
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- UBICACIÓN Y CONTACTO -->
+
+                    <div id="datosUbicacionContacto" hidden>
+
+                        <div class="form-section">
+
+                            <div class="section-heading">
+
+                                <div class="section-icon">
+                                    <i class="bi bi-geo-alt-fill"></i>
+                                </div>
+
+                                <div>
+                                    <h6>Ubicación y contacto</h6>
+                                    <small>Información de domicilio y comunicación</small>
+                                </div>
+
+                            </div>
+
+                            <div class="row g-3">
+
+                                <div class="col-md-4">
+
+                                    <label class="form-label">
+                                        Departamento <span class="required">*</span>
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           id="departamento"
+                                           maxlength="100"
+                                           placeholder="Departamento"
+                                           required>
+
+                                </div>
+
+                                <div class="col-md-4">
+
+                                    <label class="form-label">
+                                        Provincia <span class="required">*</span>
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           id="provincia"
+                                           maxlength="100"
+                                           placeholder="Provincia"
+                                           required>
+
+                                </div>
+
+                                <div class="col-md-4">
+
+                                    <label class="form-label">
+                                        Distrito <span class="required">*</span>
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           id="distrito"
+                                           maxlength="100"
+                                           placeholder="Distrito"
+                                           required>
+
+                                </div>
+
+                                <div class="col-md-12">
+
+                                    <label class="form-label">
+                                        Domicilio fiscal / Dirección <span class="required">*</span>
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           id="direccion"
+                                           placeholder="Ingrese dirección completa"
+                                           required>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <label class="form-label">
+                                        Teléfono <span class="required">*</span>
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           id="telefono"
+                                           maxlength="60"
+                                           placeholder="Número de teléfono"
+                                           required>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <label class="form-label">
+                                        Correo electrónico <span class="required">*</span>
+                                    </label>
+
+                                    <input type="email"
+                                           class="form-control"
+                                           id="correo"
+                                           maxlength="50"
+                                           placeholder="correo@ejemplo.com"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div id="mensajeConsulta" class="mt-3"></div>
+
+                </div>
+
+
+                <!-- FOOTER -->
+
+                <div class="modal-footer modal-persona-footer">
+
+                    <button type="button"
+                            class="btn btn-light btn-cancelar"
+                            data-bs-dismiss="modal">
+
+                        <i class="bi bi-x-circle me-1"></i>
+                        Cancelar
+
+                    </button>
+
+                    <button type="submit"
+                            class="btn btn-primary btn-registrar"
+                            id="btnRegistrarPersona">
+
+                        <i class="bi bi-save me-2"></i>
+                        Registrar persona
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+@section Scripts {
+
+    <script src="~/js/Publicidad/Administrados.js"
+            asp-append-version="true"></script>
+
+}

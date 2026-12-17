@@ -1,0 +1,308 @@
+﻿
+/* =========================================
+   EMITIR CERTIFICADO
+   CAMPOS PARA ADJUNTAR PDF
+========================================= */
+
+.swal-resolucion-moderna input[type="file"].form-control {
+    height: 42px;
+    padding: 0 !important;
+    overflow: hidden;
+}
+
+.swal-resolucion-moderna input[type="file"]::file-selector-button {
+    height: 40px;
+    margin: 0 12px 0 0 !important;
+    padding: 0 14px;
+    border: none;
+    border-right: 1px solid #DCE3EB;
+    background-color: #F1F3F5;
+    color: #475569;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color .2s ease;
+}
+
+    .swal-resolucion-moderna input[type="file"]::file-selector-button:hover {
+        background-color: #E2E8F0;
+    }
+
+/* QUITAR FLECHAS DEL CAMPO MONTO */
+
+.swal-resolucion-moderna input.input-monto-sin-flechas::-webkit-inner-spin-button,
+.swal-resolucion-moderna input.input-monto-sin-flechas::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.swal-resolucion-moderna input.input-monto-sin-flechas {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+
+
+
+
+
+/* =====================================================
+   EMITIR CERTIFICADO
+   BOTONES DE ACCIONES MINIMALISTAS
+===================================================== */
+
+#contenedorTablaSolicitudes .contenedor-acciones-solicitud {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+#contenedorTablaSolicitudes .btn-accion-solicitud {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all .2s ease;
+    box-shadow: none;
+}
+
+    #contenedorTablaSolicitudes .btn-accion-solicitud i {
+        font-size: 14px;
+    }
+
+    #contenedorTablaSolicitudes .btn-accion-solicitud:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+    }
+
+    #contenedorTablaSolicitudes .btn-accion-solicitud:active {
+        transform: scale(.95);
+    }
+
+#contenedorTablaSolicitudes .btn-plantilla {
+    background: #E3EFFB;
+    color: #2878C7;
+    border: 1px solid #A9CBEF;
+}
+
+    #contenedorTablaSolicitudes .btn-plantilla i {
+        color: #2878C7;
+    }
+
+    #contenedorTablaSolicitudes .btn-plantilla:hover {
+        background: #D2E5F8;
+        color: #1D65A8;
+        border-color: #83B2E3;
+    }
+
+        #contenedorTablaSolicitudes .btn-plantilla:hover i {
+            color: #1D65A8;
+        }
+
+/* EMITIR CERTIFICADO - VERDE */
+#contenedorTablaSolicitudes .btn-emitir {
+    background: #E4F3E9;
+    color: #348354;
+    border: 1px solid #A5D2B3;
+}
+
+    #contenedorTablaSolicitudes .btn-emitir:hover {
+        background: #D2EBDD;
+        color: #286B43;
+        border-color: #7FBE94;
+    }
+
+#contenedorTablaSolicitudes .btn-documentos {
+    background: #FFF4CC;
+    color: #C58B08;
+    border: 1px solid #F0D477;
+}
+
+    #contenedorTablaSolicitudes .btn-documentos i {
+        color: #C58B08;
+    }
+
+    #contenedorTablaSolicitudes .btn-documentos:hover {
+        background: #FFE9A3;
+        color: #A87500;
+        border-color: #E8C34F;
+    }
+
+        #contenedorTablaSolicitudes .btn-documentos:hover i {
+            color: #A87500;
+        }
+
+
+
+/* =====================================================
+   VER DOCUMENTOS
+   SOLO ÍCONO AMARILLO, SIN FONDO EXTERIOR
+===================================================== */
+
+#contenedorTablaSolicitudes button.btn-ver-documentos-certificado {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 1px solid transparent !important;
+    box-shadow: none !important;
+}
+
+    /* El ícono no tendrá fondo ni relleno */
+    /* FOLDER COMPLETAMENTE AMARILLO */
+    #contenedorTablaSolicitudes button.btn-ver-documentos-certificado i {
+        background: transparent !important;
+        color: #E0A800 !important;
+        padding: 0 !important;
+        font-size: 17px;
+    }
+
+    /* Al pasar el cursor */
+    #contenedorTablaSolicitudes button.btn-ver-documentos-certificado:hover {
+        background: transparent !important;
+        border-color: transparent !important;
+        box-shadow: none !important;
+    }
+
+    /* Mantener contorno rojo cuando esté ANULADO */
+    #contenedorTablaSolicitudes button.btn-ver-documentos-certificado.border-danger {
+        border: 1px solid #dc3545 !important;
+    }
+
+/* CERTIFICADO EMITIDO: CONTORNO AMARILLO */
+#contenedorTablaSolicitudes .btn-ver-documentos-certificado.estado-emitido {
+    border: 1px solid #E0A800 !important;
+}
+
+/* CERTIFICADO ANULADO: CONTORNO ROJO */
+#contenedorTablaSolicitudes .btn-ver-documentos-certificado.estado-anulado {
+    border: 1px solid #dc3545 !important;
+}
+
+
+
+
+/* =====================================================
+   ANULAR CERTIFICADO - ROJO TRANSPARENTE
+===================================================== */
+
+#contenedorTablaSolicitudes .btn-anular {
+    background: transparent !important;
+    color: #DC3545;
+    border: 1px solid #DC3545;
+    box-shadow: none !important;
+}
+
+    #contenedorTablaSolicitudes .btn-anular i {
+        color: #DC3545;
+    }
+
+    #contenedorTablaSolicitudes .btn-anular:hover {
+        background: transparent !important;
+        color: #B02A37;
+        border-color: #B02A37;
+        box-shadow: none !important;
+    }
+
+        #contenedorTablaSolicitudes .btn-anular:hover i {
+            color: #B02A37;
+        }
+
+
+
+
+
+/* =========================================
+   MODAL ANULAR CERTIFICADO
+   AJUSTES COMPLEMENTARIOS
+========================================= */
+
+/* Área de texto */
+.swal-resolucion-moderna #motivoAnulacion {
+    min-height: 115px;
+    padding: 12px 14px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+/* Contador de caracteres */
+.swal-resolucion-moderna #contadorMotivoAnulacion {
+    color: #64748B;
+    font-weight: 700;
+    font-size: 11px;
+}
+
+/* Placeholder */
+.swal-resolucion-moderna #motivoAnulacion::placeholder {
+    color: #A8B1BF;
+    font-size: 12px;
+}
+
+/* Aviso de anulación */
+.swal-resolucion-moderna .aviso-anulacion {
+    margin-bottom: 20px;
+}
+
+/* Botón confirmar */
+.swal-resolucion-moderna .btn-swal-anular {
+    min-height: 40px;
+    padding: 0 16px !important;
+    background: #FCE8E8 !important;
+    color: #C03935 !important;
+    border: 1px solid #E9B5B5 !important;
+    border-radius: 9px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    transition: all .2s ease;
+}
+
+    .swal-resolucion-moderna .btn-swal-anular:hover {
+        background: #DC3545 !important;
+        color: #FFFFFF !important;
+        transform: translateY(-2px);
+    }
+
+/* Botón cancelar */
+.swal-resolucion-moderna .btn-swal-cancelar {
+    min-height: 40px;
+    padding: 0 16px !important;
+    background: #F1F3F5 !important;
+    color: #64748B !important;
+    border: 1px solid #D8DEE5 !important;
+    border-radius: 9px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    transition: all .2s ease;
+}
+
+    .swal-resolucion-moderna .btn-swal-cancelar:hover {
+        background: #E2E8F0 !important;
+        transform: translateY(-2px);
+    }
+
+
+
+/* Alinear los campos de archivos del modal Emitir Certificado */
+.fila-archivos-certificado {
+    align-items: flex-end !important;
+}
+
+    .fila-archivos-certificado .form-label {
+        display: block !important;
+        height: 20px !important;
+        line-height: 20px !important;
+        margin-top: 0 !important;
+        margin-bottom: 8px !important;
+    }
+
+    .fila-archivos-certificado input[type="file"] {
+        display: block !important;
+        width: 100%;
+        height: 42px !important;
+        margin-top: 0 !important;
+    }

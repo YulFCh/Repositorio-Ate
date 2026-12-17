@@ -1,7 +1,11 @@
+using Microsoft.AspNetCore.HttpOverrides;
 using QuestPDF.Infrastructure;
 using SISLICBACK.Services;
+using SISLICBACK.Services.Publicidad;
+using SISLICBACK.Services.Publicidad.Certificado;
+using SISLICBACK.Services.Publicidad.Resolucion;
+using SISLICBACK.Services.Publicidad.Solicitud;
 using System.ComponentModel;
-using Microsoft.AspNetCore.HttpOverrides;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,13 +27,25 @@ builder.Services.AddCors(options => {
 QuestPDF.Settings.License = LicenseType.Community;
 
 builder.Services.AddControllers();
+
+builder.Services.AddAuthorization();
+
+
 builder.Services.AddEndpointsApiExplorer();
 ServiceMain.RegisterServices(builder.Services);
 builder.Services.AddSwaggerGen();
 
+builder.Services.AddHttpClient();// para la consulta PIDE
+
 builder.Services.AddScoped<PersoAsocService>();
 builder.Services.AddScoped<PuntoUbicacionService>();
 builder.Services.AddScoped<ConsultaSolcitudesService>();
+// Publicidad
+builder.Services.AddHttpClient<PersonaService>();
+builder.Services.AddScoped<CatalogosService>();
+builder.Services.AddScoped<SolicitudPubService>();
+builder.Services.AddScoped<ResolucionPubService>();
+builder.Services.AddScoped<CertificadoPubService>();
 
 var app = builder.Build();
 
@@ -38,12 +54,10 @@ app.UseForwardedHeaders(new ForwardedHeadersOptions {
     ForwardLimit = 1
 });
 
-if(app.Environment.IsDevelopment()) {
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+app.UseSwagger();
+app.UseSwaggerUI();
 
-app.UseHttpsRedirection();
+//app.UseHttpsRedirection();
 
 // --- PASO 2: Activar CORS ---
 // IMPORTANTE: Debe ir ANTES de UseAuthorization y DESPUÉS de HttpsRedirection
